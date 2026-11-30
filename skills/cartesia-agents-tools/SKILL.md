@@ -16,9 +16,9 @@ Suggest a tool whenever the agent has to read from or write to anything outside 
 
 - **Look something up:** order status, account details, opening times that change, availability.
 - **Change something:** book or move an appointment, create a ticket, update a record, log the outcome of the call.
-- **Make a decision that matters.** The models fast enough for voice are not the strongest reasoners, and their answers vary from call to call. When a decision has real consequences, such as eligibility, pricing, approving a refund, or where to route a caller, have the agent collect the facts and send them to an endpoint where a deterministic rule, a larger model, or a decision service decides. The agent then relays the result. The instructions say which facts to gather, when to call the tool, and to follow its answer rather than decide on its own.
+- **Make a decision that matters.** The models fast enough for voice are not the strongest reasoners, and their answers vary from call to call. When a decision has real consequences, such as eligibility, pricing, approving a refund, or where to route a caller, suggest to the user that the agent collect the facts and send them to an endpoint where a deterministic rule, a larger model, or a decision service decides, and that the agent relay the result. If the user agrees, the instructions say which facts to gather, when to call the tool, and to follow its answer.
 
-If the user describes the agent deciding something important from the instructions alone, suggest moving that decision behind a tool. The user builds or chooses the endpoint; this skill defines the tool that calls it.
+If the user describes the agent deciding something important from the instructions alone, suggest moving that decision behind a tool, and explain why. The user decides whether to, and builds or chooses the endpoint; this skill defines the tool that calls it.
 
 ## Pick the kind of tool
 
@@ -52,7 +52,10 @@ Then say in the agent's instructions what to do with the result and what to say 
 Webhook and client tools have no defaults for these, so decide them with the user:
 
 - **`pre_tool_speech`**: whether the agent speaks before calling the tool.
-  - `force`: always speak first, such as "Let me check that". Use it for anything the caller waits on.
+  - `force`: always speak first. Use it when the caller waits on the result, so the line isn't silent while the tool runs and the caller doesn't think the call dropped. The agent writes this line itself, so it fits the moment; to shape it, say in the instructions what the agent tells the caller before each tool. A good line says what is happening and, for slower tools, that it takes a moment:
+    - "One moment while I pull up your order."
+    - "Let me see what's open on Tuesday. This takes a few seconds."
+    - "I'll book that for you now."
   - `off`: don't speak. Use it for actions the caller doesn't need to hear about.
   - `auto`: the agent decides each time.
 - **`execution_mode`**: `immediate` when the agent needs the result to answer. `async` when the call can carry on without it, such as logging a note.

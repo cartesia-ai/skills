@@ -42,7 +42,7 @@ Related skills:
 A new agent that answers no phone number and runs no batches is its own dev agent. Once an agent is live (`list_phone_numbers` with its `agent_id` shows a number, or `list_call_batches` shows a batch), make every change on a separate dev agent:
 
 1. Read the live agent with `get_agent` and create a copy with `create_agent`, named `<name> (dev)`. If it has `config.event_webhook_id`, ask the user whether test calls should send events to the same endpoint; if not, leave it out.
-2. Tools and knowledge are shared between agents, and editing one changes every agent using it without a new version. Before changing a tool or document, create a new one and attach it to the dev agent only.
+2. Tools and knowledge are shared between agents, and editing one changes every agent using it without a new version. Before changing a tool or document, create a new one and attach it to the dev agent only. A copied tool has no credentials, since the MCP can't read or send them; ask the user to add them to the new tool in the Playground before testing.
 3. Run the development loop on the dev agent. To promote, see [Go live](#go-live).
 
 ## Development loop
