@@ -82,6 +82,8 @@ Reload plugins:
 | **cartesia-agents** | [`skills/cartesia-agents`](./skills/cartesia-agents) | **Managed Agents** through the Cartesia MCP: build an agent, test and review each change on a dev agent, and go live. |
 | **cartesia-agents-intake** | [`skills/cartesia-agents-intake`](./skills/cartesia-agents-intake) | Working out what a new voice agent should do, written up as an agent brief. |
 | **cartesia-agents-prompting** | [`skills/cartesia-agents-prompting`](./skills/cartesia-agents-prompting) | Writing and revising a voice agent's instructions. |
+| **cartesia-agents-tools** | [`skills/cartesia-agents-tools`](./skills/cartesia-agents-tools) | Adding, changing, and debugging an agent's system, webhook, and client tools. |
+| **cartesia-agents-knowledge** | [`skills/cartesia-agents-knowledge`](./skills/cartesia-agents-knowledge) | Adding, organizing, editing, and testing an agent's knowledge base. |
 
 ## Where to look (for LLMs and humans)
 
@@ -109,6 +111,8 @@ skills/
   cartesia-agents/           # Managed Agents through the Cartesia MCP
   cartesia-agents-intake/    # agent brief before building
   cartesia-agents-prompting/ # agent instructions
+  cartesia-agents-tools/     # system, webhook, and client tools
+  cartesia-agents-knowledge/ # knowledge base documents and folders
 ```
 
 Each skill folder has a `SKILL.md` (whose YAML **`name`** matches the folder) and optional `references/`.

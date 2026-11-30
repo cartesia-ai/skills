@@ -14,6 +14,8 @@ Related skills:
 
 - **cartesia-agents-intake**: work out what a new agent should do before building it.
 - **cartesia-agents-prompting**: write or revise an agent's `config.instructions`.
+- **cartesia-agents-tools**: add, change, and debug system, webhook, and client tools.
+- **cartesia-agents-knowledge**: add, organize, edit, and test knowledge base documents.
 
 ## Rules
 
@@ -91,9 +93,9 @@ To check behavior across many calls, create a metric with `create_agent_metric` 
 | Answer from documents: FAQs, policies, product details | A knowledge folder or documents, then attach them |
 | Tell the user's system when calls start or end | An event webhook in `config.event_webhook_id`. The agent cannot call it |
 
-For a webhook tool, ask the user for the endpoint URL and decide the [execution settings](https://docs.cartesia.ai/agents/tools.md#execution-settings) with them, since they have no defaults. If the endpoint needs credentials, the user creates the tool in the Playground (see [Rules](#rules)). Then say in the instructions when to call the tool and what to do with the result.
+For a webhook or client tool, agree the [execution settings](https://docs.cartesia.ai/agents/tools.md#execution-settings) with the user, since they have no defaults, and have the user add any credentials in the Playground (see [Rules](#rules)). Then say in the instructions when to call the tool and what to do with the result. See the cartesia-agents-tools skill for defining, testing, and debugging tools.
 
-For knowledge from the user's files, ask them to upload the files in the Playground's [knowledge base](https://docs.cartesia.ai/line/knowledge-base.md), then find the documents with `list_knowledge_documents` and attach them. Never read a file and pass its text as `content`: copying it through the conversation can drop or change words. With a local MCP server, `file_path` uploads the file as is. Use `content` only for short text written with the user and approved by them. Wait for each document's `status` to be `ready` before testing.
+For knowledge from the user's files, ask them to upload the files in the Playground's [knowledge base](https://docs.cartesia.ai/line/knowledge-base.md) rather than passing their text as `content`, attach the documents, and wait for each to be `ready` before testing. See the cartesia-agents-knowledge skill for organizing, editing, and testing knowledge.
 
 ## Go live
 
