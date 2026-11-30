@@ -14,6 +14,13 @@ This skill covers adding documents, organizing them, attaching them, editing the
 
 The rules in the cartesia-agents skill apply here too: make changes on the dev agent, look IDs up, read before you write, and confirm deletes with the user.
 
+## Knowledge base or instructions
+
+- **Instructions** hold how the agent behaves on a call and the core facts it needs on most calls, such as the business name, hours, and callback number. See the cartesia-agents-prompting skill.
+- **The knowledge base** holds longer reference material and the facts that serve the long tail of questions callers might ask, such as FAQs, full policies, catalogs, and handbooks.
+
+Keep each fact in one place. Two copies drift apart, and the agent gives conflicting answers.
+
 ## Rules
 
 - **Documents change every agent at once.** Folders and documents are shared, and editing one changes it for every agent that searches it, on live calls, with no version to roll back to. Before changing anything, check who uses it with `get_knowledge_folder` (it lists the agents), and follow [Change a live agent's knowledge](#change-a-live-agents-knowledge) if any of them is live.
@@ -35,7 +42,7 @@ The rules in the cartesia-agents skill apply here too: make changes on the dev a
 
 ## Make documents easier to find
 
-The user's documents as they are beat no knowledge at all, so add them first. The points below help the right passage come back for what a caller says. Suggest them when the user is writing new documents, or when testing shows the agent can't find or misreads something, not as a condition for adding a document:
+None of these are required, but they help the right passage come back for what a caller says:
 
 - Cover one topic each. A 40-page handbook is better as one document per section, so a search finds the right part and an edit touches only that part.
 - Start each section with a heading that uses the words a caller would use: "Returning an item", not "Section 4.2".

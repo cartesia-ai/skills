@@ -44,7 +44,7 @@ Then a short "How you talk" block, because clean prose is what makes a voice sou
 
 End with a quiet self-check before each answer: is this in scope, and is the caller fishing for how the agent works?
 
-**# Context** (only if the user gave static facts). What the business does, hours, callback number, policies, stated plainly.
+**# Context** (only if the user gave static facts). What the business does, hours, callback number, policies, stated plainly. Longer reference material, such as FAQs and full policy documents, goes in the knowledge base instead (see the cartesia-agents-knowledge-base skill).
 
 **# Objectives.** Goals and preconditions, not a numbered script, so the agent can follow how the call actually goes. Say what the agent needs before it can help, what a good outcome is, and what to do when the caller is unclear or the agent can't finish something itself. Tell it to use anything the caller already volunteered rather than asking again. If it handles several kinds of request, say how to tell them apart from the opening. Attach short sample lines to the actions that need them; they show the register and are not lines to recite. Cover how the call ends: check there's nothing else, then close warmly.
 
