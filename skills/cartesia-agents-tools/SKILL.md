@@ -1,6 +1,6 @@
 ---
 name: cartesia-agents-tools
-description: Add, change, and debug the tools a Cartesia Managed Agent can call during a call, through the Cartesia MCP server. Use when an agent needs to end or transfer calls, press keys, detect voicemail, look up or change data in another system (webhook tools), or trigger something in the caller's app (client tools); or when a tool is never called, called at the wrong time, fails, or times out. Build and test the agent itself with the cartesia-agents skill.
+description: Add, change, and debug the tools a Cartesia Managed Agent can call during a call, through the Cartesia MCP server. Use when an agent needs to end or transfer calls, press keys, detect voicemail, look up or change data in another system, hand an important decision to another system (webhook tools), or trigger something in the caller's app (client tools); or when a tool is never called, called at the wrong time, fails, or times out. Build and test the agent itself with the cartesia-agents skill.
 compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.ai/mcp, sign in through the Cartesia Playground).
 ---
 
@@ -9,6 +9,16 @@ compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.
 Tools are actions a Managed Agent takes during a call. The model picks a tool from its name, its description, and the conversation. This skill covers choosing the kind of tool, defining it, attaching it, and testing it. Each MCP tool's description explains its arguments.
 
 The rules in the cartesia-agents skill apply here too: make changes on the dev agent, look IDs up, read before you write, and keep secrets out of the conversation.
+
+## When an agent needs a tool
+
+Suggest a tool whenever the agent has to read from or write to anything outside the conversation, not only when the user asks for one:
+
+- **Look something up:** order status, account details, opening times that change, availability.
+- **Change something:** book or move an appointment, create a ticket, update a record, log the outcome of the call.
+- **Make a decision that matters.** The models fast enough for voice are not the strongest reasoners, and their answers vary from call to call. When a decision has real consequences, such as eligibility, pricing, approving a refund, or where to route a caller, have the agent collect the facts and send them to an endpoint where a deterministic rule, a larger model, or a decision service decides. The agent then relays the result. The instructions say which facts to gather, when to call the tool, and to follow its answer rather than decide on its own.
+
+If the user describes the agent deciding something important from the instructions alone, suggest moving that decision behind a tool. The user builds or chooses the endpoint; this skill defines the tool that calls it.
 
 ## Pick the kind of tool
 
@@ -27,6 +37,8 @@ Webhook and client tools are shared. Editing one with `update_agent_tool` change
 1. Check who uses it with `get_agent_tool` and `expand: ["agents"]`.
 2. If a live agent uses it, create a new tool with the change, attach it to the dev agent, and test there. Once it is promoted, delete the old tool only when no agent uses it.
 
+A copy never has the original's credentials: `get_agent_tool` doesn't return secret values, and the MCP can't send them. Create the copy without `authentication` or secret headers, then ask the user to add the credentials to the new tool in the Playground before testing. Never ask the user to paste them into the conversation.
+
 Attaching and detaching do create agent versions. Prefer `attach_agent_tool` and `detach_agent_tool` over sending `config.tools` to `update_agent`, which replaces the whole list. An agent can use up to 64 tools.
 
 ## Write the name and description
@@ -37,9 +49,12 @@ Then say in the agent's instructions what to do with the result and what to say 
 
 ## Execution settings
 
-Webhook and client tools have no defaults for these, so agree them with the user:
+Webhook and client tools have no defaults for these, so decide them with the user:
 
-- **`pre_tool_speech`**: `force` for anything the caller waits on, so the agent says something like "Let me check that" first. `off` for silent actions. `auto` lets the agent decide.
+- **`pre_tool_speech`**: whether the agent speaks before calling the tool.
+  - `force`: always speak first, such as "Let me check that". Use it for anything the caller waits on.
+  - `off`: don't speak. Use it for actions the caller doesn't need to hear about.
+  - `auto`: the agent decides each time.
 - **`execution_mode`**: `immediate` when the agent needs the result to answer. `async` when the call can carry on without it, such as logging a note.
 - **`response_timeout_secs`**: 1 to 120, default 20. Keep it short for lookups the caller waits on.
 
@@ -61,19 +76,25 @@ See [System tools](https://docs.cartesia.ai/agents/system-tools.md).
 
 When the model calls a webhook tool, Cartesia sends an HTTPS request and gives the response body to the model. The endpoint can be the user's own API or a third-party API called directly. Ask the user for the URL and method, and for the API's documentation if it is a third-party service.
 
-**Parameters.** Every `{placeholder}` in `url` needs a matching entry in `path_params_schema`. Query parameters go in `query_params_schema` and a JSON body in `request_body_schema`. For each parameter, decide where its value comes from:
+**Parameters.** A request can carry values in three places: placeholders in the URL path, such as `{order_id}` in `/orders/{order_id}` (`path_params_schema`, one entry per placeholder), the query string (`query_params_schema`), and a JSON body for `POST`, `PUT`, and `PATCH` (`request_body_schema`). Each value is filled in one of three ways:
 
-| Source | Use for | Set |
-|---|---|---|
-| The model | What the caller says, such as an order number | `description`, and `enum` if only some values are valid |
-| A fixed value | An API version, a tenant ID | `constant_value` |
-| A dynamic variable | Per-caller values known before the call, or saved from an earlier tool | `dynamic_variable` |
+- **The model fills it in** from the conversation. Give it a `description` saying what goes there, such as "The order number the caller read out", and an `enum` if only certain values are valid.
+- **A fixed value** that is the same on every request, such as an API version or account ID. Set `constant_value`. The model never sees or changes it.
+- **A dynamic variable** that is already known: passed in when the call started, such as a customer ID on an outbound call, or saved from an earlier tool's response (see Responses). Set `dynamic_variable` to its name. If it has no value when the tool runs, Cartesia doesn't send the request and tells the model the tool failed.
 
-Ask the model only for what the caller can actually give. If a dynamic variable has no value when the tool runs, Cartesia skips the request and returns an error to the model.
+Leave the model only what the caller says. Every value it fills in is one it can get wrong, so anything already known should be a fixed value or a dynamic variable.
 
 **Credentials.** The MCP cannot send them. Create the tool without `authentication` or secret headers, then have the user add the bearer token, basic auth, or API key header at [play.cartesia.ai/tools](https://play.cartesia.ai/tools). Never put a credential in a plain header value. When updating a tool that has credentials, send the secret objects back as `get_agent_tool` returned them to keep them.
 
-**Responses.** The body of a 2xx response becomes the tool result, cut off at 16 KiB. A non-2xx status, a timeout, or an unreachable URL gives the model an error and the call carries on. To reuse a value later in the call, such as in another tool or a transfer destination, save it with `assignments` (`value_path` like `order.status`). Sending `assignments` replaces the whole list.
+**Responses.** What the endpoint sends back is what the model reads:
+
+- **Success (2xx):** the body is the tool result, cut off with a note after 16 KiB. The model reads all of it, so a long or noisy response is slower and easier to misread or read aloud. If the user controls the endpoint, suggest it return only what the agent needs. If not, say in the instructions which fields matter.
+- **Failure:** a non-2xx status, a timeout, or an unreachable URL gives the model an error describing what went wrong, and the call carries on. Say in the instructions what the agent does then, such as offering a callback or a transfer.
+
+**Saving values for later.** `assignments` copy fields from a successful JSON response into dynamic variables, so later tools, transfer destinations, and descriptions can use them without the model repeating them. Each assignment names a `dynamic_variable` and a `value_path`: for `{"customer": {"id": "C-42"}}`, the path `customer.id` saves `C-42`. For example, `lookup_customer` saves `customer.id` as `customer_id`, and `book_appointment` sends `customer_id` as a dynamic variable, so the model never handles the ID.
+
+- A missing or `null` field leaves the variable's earlier value. Objects and lists are saved as JSON text.
+- Sending `assignments` replaces the whole list, so read the tool with `get_agent_tool` and include the existing ones.
 
 **Limits to check with the user.** The URL must be public HTTPS at its final address, since Cartesia does not follow redirects. `GET`, `PUT`, and `DELETE` are retried once on a network error, `408`, `429`, or `5xx`; `POST` and `PATCH` are never retried.
 
