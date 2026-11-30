@@ -15,7 +15,7 @@ Related skills:
 - **cartesia-agents-intake**: work out what a new agent should do before building it.
 - **cartesia-agents-prompting**: write or revise an agent's `config.instructions`.
 - **cartesia-agents-tools**: add, change, and debug system, webhook, and client tools.
-- **cartesia-agents-knowledge**: add, organize, edit, and test knowledge base documents.
+- **cartesia-agents-knowledge-base**: add, organize, edit, and test knowledge base documents.
 
 ## Rules
 
@@ -95,7 +95,7 @@ To check behavior across many calls, create a metric with `create_agent_metric` 
 
 Webhook and client tools have no default [execution settings](https://docs.cartesia.ai/agents/tools.md#execution-settings), so decide them with the user. If a tool needs credentials, the user adds them in the Playground (see [Rules](#rules)). Then say in the instructions when to call each tool and what to do with its result. For defining, testing, and debugging tools, see the cartesia-agents-tools skill.
 
-For knowledge from the user's files, ask them to upload the files in the Playground's [knowledge base](https://docs.cartesia.ai/line/knowledge-base.md) rather than passing their text as `content`, attach the documents, and wait for each to be `ready` before testing. See the cartesia-agents-knowledge skill for organizing, editing, and testing knowledge.
+For knowledge from the user's files, ask them to upload the files in the Playground's [knowledge base](https://docs.cartesia.ai/line/knowledge-base.md) rather than passing their text as `content`, attach the documents, and wait for each to be `ready` before testing. The agent gets relevant passages automatically each turn, with no tool to call. See the cartesia-agents-knowledge-base skill for organizing, editing, and testing knowledge.
 
 ## Go live
 
