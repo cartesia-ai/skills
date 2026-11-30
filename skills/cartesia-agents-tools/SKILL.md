@@ -113,6 +113,29 @@ When the model calls a client tool, the user's app receives a `client_tool_call`
 
 See [Client tools](https://docs.cartesia.ai/agents/client-tools.md) for the event shapes.
 
+## Mock an endpoint
+
+To test how the agent handles a tool before the real endpoint is ready, point a webhook tool at an echo service such as [httpbin.org](https://httpbin.org) or [Postman Echo](https://postman-echo.com). They send back the request they receive, so values fixed in the request come back to the agent as the tool result. This lets the user try specific cases, such as an order that shipped, one that can't be found, or a slow lookup, before anything is built.
+
+1. Create a separate mock tool with the name, description, and model-filled parameters the real tool will have, and attach it to the dev agent only.
+2. Put the result you want the agent to see in `constant_value` parameters:
+   - `GET https://httpbin.org/anything` with query parameters: `status=shipped` comes back under `args`.
+   - `POST https://postman-echo.com/post` with a body: it comes back under `json`, so nested fields work.
+3. Model-filled parameters come back too, which shows what the model took from the caller. Assignments can be tested with paths such as `args.status` or `json.order.status`.
+
+For failure paths, `https://httpbin.org/status/503` returns that status code, and `https://postman-echo.com/delay/5` waits 5 seconds before answering; a delay longer than `response_timeout_secs` tests a timeout.
+
+The echo response also includes headers, the URL, and other request details, so the agent reads more than a real response would contain.
+
+Echo services are public third-party sites outside the user's control, and anything sent to them may be logged. Never send them confidential or sensitive data, or anything belonging to a real customer:
+
+- Make up every constant value. Use invented names, numbers, and IDs, not ones copied from the user's systems.
+- Don't fill a mock's parameters or headers from dynamic variables that carry real data, such as the caller's phone number or a customer ID from production.
+- Tell whoever makes the test call that what they say may be sent to the echo service, and to give made-up details rather than their own.
+- Attach a mock tool only to a dev agent, never to an agent that takes real calls.
+
+When the real endpoint is ready, create the real tool, attach it to the dev agent, detach the mock, and test again.
+
 ## Test a tool
 
 The MCP cannot call a tool on its own; test it on a call.
