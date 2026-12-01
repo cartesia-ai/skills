@@ -14,6 +14,8 @@ Related skills:
 
 - **cartesia-agents-intake**: work out what a new agent should do before building it.
 - **cartesia-agents-prompting**: write or revise an agent's `config.instructions`.
+- **cartesia-agents-tools**: add, change, and debug system, webhook, and client tools.
+- **cartesia-agents-knowledge-base**: add, organize, edit, and test knowledge base documents.
 
 ## Rules
 
@@ -40,7 +42,7 @@ Related skills:
 A new agent that answers no phone number and runs no batches is its own dev agent. Once an agent is live (`list_phone_numbers` with its `agent_id` shows a number, or `list_call_batches` shows a batch), make every change on a separate dev agent:
 
 1. Read the live agent with `get_agent` and create a copy with `create_agent`, named `<name> (dev)`. If it has `config.event_webhook_id`, ask the user whether test calls should send events to the same endpoint; if not, leave it out.
-2. Tools and knowledge are shared between agents, and editing one changes every agent using it without a new version. Before changing a tool or document, create a new one and attach it to the dev agent only.
+2. Tools and knowledge are shared between agents, and editing one changes every agent using it without a new version. Before changing a tool or document, create a new one and attach it to the dev agent only. A copied tool has no credentials, since the MCP can't read or send them; ask the user to add them to the new tool in the Playground before testing.
 3. Run the development loop on the dev agent. To promote, see [Go live](#go-live).
 
 ## Development loop
@@ -91,9 +93,9 @@ To check behavior across many calls, create a metric with `create_agent_metric` 
 | Answer from documents: FAQs, policies, product details | A knowledge folder or documents, then attach them |
 | Tell the user's system when calls start or end | An event webhook in `config.event_webhook_id`. The agent cannot call it |
 
-For a webhook tool, ask the user for the endpoint URL and decide the [execution settings](https://docs.cartesia.ai/agents/tools.md#execution-settings) with them, since they have no defaults. If the endpoint needs credentials, the user creates the tool in the Playground (see [Rules](#rules)). Then say in the instructions when to call the tool and what to do with the result.
+Webhook and client tools have no default [execution settings](https://docs.cartesia.ai/agents/tools.md#execution-settings), so decide them with the user. If a tool needs credentials, the user adds them in the Playground (see [Rules](#rules)). Then say in the instructions when to call each tool and what to do with its result. For defining, testing, and debugging tools, see the cartesia-agents-tools skill.
 
-For knowledge from the user's files, ask them to upload the files in the Playground's [knowledge base](https://docs.cartesia.ai/line/knowledge-base.md), then find the documents with `list_knowledge_documents` and attach them. Never read a file and pass its text as `content`: copying it through the conversation can drop or change words. With a local MCP server, `file_path` uploads the file as is. Use `content` only for short text written with the user and approved by them. Wait for each document's `status` to be `ready` before testing.
+For knowledge from the user's files, ask them to upload the files in the Playground's [knowledge base](https://docs.cartesia.ai/line/knowledge-base.md) rather than passing their text as `content`, attach the documents, and wait for each to be `ready` before testing. See the cartesia-agents-knowledge-base skill for organizing, editing, and testing knowledge.
 
 ## Go live
 
