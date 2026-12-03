@@ -45,6 +45,8 @@ Attaching and detaching do create agent versions. Prefer `attach_agent_tool` and
 
 The description is how the model decides when to call the tool. Say what the tool does and when to use it, in one or two sentences: "Looks up an order by its number. Use it when the caller asks about an order's status or delivery date." Name it as a plain verb phrase, such as `lookup_order`.
 
+Write the "when" in the caller's words, covering the ways they're likely to ask: "Use it when the caller asks where their order is, when it will arrive, or whether it has shipped" catches more calls than "Use it for order status requests". The same goes for a transfer's `condition`.
+
 Then say in the agent's instructions what to do with the result and what to say if the tool fails (see the cartesia-agents-prompting skill). The description says when to call the tool; the instructions say how the call goes around it.
 
 ## Execution settings
@@ -81,7 +83,7 @@ When the model calls a webhook tool, Cartesia sends an HTTPS request and gives t
 
 **Parameters.** A request can carry values in three places: placeholders in the URL path, such as `{order_id}` in `/orders/{order_id}` (`path_params_schema`, one entry per placeholder), the query string (`query_params_schema`), and a JSON body for `POST`, `PUT`, and `PATCH` (`request_body_schema`). Each value is filled in one of three ways:
 
-- **The model fills it in** from the conversation. Give it a `description` saying what goes there, such as "The order number the caller read out", and an `enum` if only certain values are valid.
+- **The model fills it in** from the conversation. Give it a `description` saying what goes there and what it looks like, with an example when the format matters, such as "The order number the caller reads out, like ORD-12345". Add an `enum` if only certain values are valid.
 - **A fixed value** that is the same on every request, such as an API version or account ID. Set `constant_value`. The model never sees or changes it.
 - **A dynamic variable** that is already known: passed in when the call started, such as a customer ID on an outbound call, or saved from an earlier tool's response (see Responses). Set `dynamic_variable` to its name. If it has no value when the tool runs, Cartesia doesn't send the request and tells the model the tool failed.
 

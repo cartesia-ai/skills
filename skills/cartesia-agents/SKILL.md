@@ -1,6 +1,6 @@
 ---
 name: cartesia-agents
-description: Build, test, and improve Cartesia Managed Agents (hosted voice agents) with the Cartesia MCP server. Use when the user wants to create or change a voice agent, phone agent, or receptionist; test a change with a call; find out why a call went wrong; add tools, a knowledge base, event webhooks, or evaluation metrics; or put an agent live on a phone number. For TTS, STT, and voices in application code, use cartesia-api instead.
+description: Build, test, and improve Cartesia Managed Agents (hosted voice agents) with the Cartesia MCP server. Use when the user wants to create or change a voice agent, phone agent, or receptionist; test a change with a call; find out why a call went wrong; add tools, a knowledge base, event webhooks, or evaluation metrics; put an agent live on a phone number; or move a Line SDK agent to Managed Agents. For TTS, STT, and voices in application code, use cartesia-api instead.
 compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.ai/mcp, sign in through the Cartesia Playground).
 ---
 
@@ -36,6 +36,10 @@ Related skills:
 4. For anything that differs per caller, use `{{variable}}` placeholders with sample values in `config.dynamic_variable_placeholders`. Test calls use the samples; production calls never do.
 5. Enable the system tools the call needs. Almost every agent needs end call; add transfer if a human can take over.
 6. Call `create_agent`, give the user the `playground_url`, and start the [development loop](#development-loop).
+
+## Move a Line SDK agent
+
+Cartesia stops hosting Line SDK agent code on January 1, 2027. Line agents the user hosts on their own servers keep working and need no change. To move a Cartesia-hosted Line agent to a Managed Agent, follow the [migration guide](https://docs.cartesia.ai/agents/migrate-from-line-sdk.md).
 
 ## Dev agent
 
