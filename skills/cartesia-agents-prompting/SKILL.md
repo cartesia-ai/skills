@@ -57,7 +57,7 @@ The request's jobs ("book appointments", "check order status") go in Objectives.
 - **Plain text.** Pace with punctuation only. SSML and tags (`<break>`, `<emotion>`, `[laughter]`) work differently per voice, and a streamed partial tag can be read aloud.
 - **Variables for anything per call.** A bracketed placeholder like `[caller name]` is read out as written. See [Variables](#variables).
 - **Only what the agent can do.** Describe a lookup, booking, transfer, or hang-up only if the matching tool is attached. If the user wants the action, add the tool with the cartesia-agents skill first, then say in Objectives when to use it and what to do if it fails. Until then, Objectives say what the agent offers instead: "I can't see that from here, but I can take your details and have someone call you back." Without an end call tool, ending a call means saying goodbye and stopping.
-- **Settings in the config.** Change these in the config, not the prompt: the voice (`config.audio.output.voice_id`), the model, tools and system tools, the knowledge base, and call behavior such as turn-taking, interruptions, speed, and pronunciation. The language the agent speaks follows its voice: to change language, write the prompt in the new language and pick a voice that speaks it.
+- **Settings in the config.** Change these in the config, not the prompt: the voice (`config.audio.output.voice_id`), the model, tools and system tools, the knowledge base, and call behavior such as turn-taking, interruptions, speed, and pronunciation. The languages the agent speaks are set in `config.language`; write the introduction in its primary language. To add or change languages, see the cartesia-agents-multilingual skill.
 
 ## Variables
 

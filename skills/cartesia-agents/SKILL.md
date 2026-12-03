@@ -16,6 +16,7 @@ Related skills:
 - **cartesia-agents-prompting**: write or revise an agent's `config.instructions`.
 - **cartesia-agents-tools**: add, change, and debug system, webhook, and client tools.
 - **cartesia-agents-knowledge-base**: add, organize, edit, and test knowledge base documents.
+- **cartesia-agents-multilingual**: set up the languages an agent speaks and a voice for each.
 
 ## Rules
 
