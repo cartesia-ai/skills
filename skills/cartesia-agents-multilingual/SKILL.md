@@ -17,7 +17,7 @@ The rules in the cartesia-agents skill apply here too: make changes on the dev a
 The [Language](https://docs.cartesia.ai/agents/configuration.md#language) docs and the `config.language` fields in [Create Agent](https://docs.cartesia.ai/api-reference/agents/create.md) explain each field. In short:
 
 - **`primary`** is where every call starts. **`additional`** holds up to 5 more, one per base language, so `en-US` and `en-GB` can't both be set.
-- **Switching** happens through a system tool that is turned on automatically once `additional` has a language, and can't be configured itself. By default the agent switches only when the caller asks, so a short phrase in another language (which could be a mistaken transcription) doesn't cause a switch. To have the agent switch more readily, see [Instructions](#instructions-knowledge-and-tools).
+- **Switching** happens through a system tool that is turned on automatically once `additional` has a language, and can't be configured itself. It isn't on the [System tools](https://docs.cartesia.ai/agents/system-tools.md) page and isn't set in `config.system_tools`. By default the agent switches only when the caller asks, so a short phrase in another language (which could be a mistaken transcription) doesn't cause a switch. To have the agent switch more readily, see [Instructions](#instructions-knowledge-and-tools).
 - **`presets`** give an exact language or locale its own `voice_id` or `normalization`. Sending `presets` replaces the whole map, so read the agent with `get_agent` and include every preset to keep.
 
 ## Decide with the user
@@ -27,10 +27,13 @@ The [Language](https://docs.cartesia.ai/agents/configuration.md#language) docs a
    - If the agent's voice lists the locale, it needs no preset.
    - Otherwise, suggest a preset with a voice that has that accent: search `list_voices` for the language, and pick one close to the agent's persona. Let the user listen in the Playground before choosing.
 3. **How callers find out.** Callers won't know the agent speaks other languages unless they're told. If the user isn't sure how to tell them, some options:
-   - A line in the introduction, in the other language: "... ¿En qué le puedo ayudar? Para español, solo dígalo." Every caller hears it.
+   - A line in the introduction, in the other language: "... ¿En qué le puedo ayudar? Para español, solo dígalo." Every caller hears it, and a line in a second language may sound accented, so have the user listen before choosing it.
    - A line in the instructions to offer a switch when a caller speaks another configured language.
    - Instructions to switch as soon as the caller speaks another configured language, without waiting to be asked.
 4. **Numbers and dates.** Each language reads them by its own conventions. Only when the user wants different ones, such as rupee amounts read the Indian English way in US English, set `normalization` in that language's preset. The [Language](https://docs.cartesia.ai/agents/configuration.md#language) docs list the accepted values.
+5. **A starting language per call.** When the user knows each caller's likely language, such as from a page's locale:
+   - **WebRTC and WebSocket calls:** the user's server creates a session for each call ([WebRTC](https://docs.cartesia.ai/api-reference/agents/create-webrtc-session.md), [WebSocket](https://docs.cartesia.ai/api-reference/agents/create-websocket-session.md)) with `config_overrides` that set `language`, `initial_message`, and the voice for that call. Sessions need the user's API key, so the MCP can't create them: explain the option and help write the server code.
+   - **Phone calls and batches:** check the [outbound calling](https://docs.cartesia.ai/api-reference/agents/calls/create-outbound-call.md) docs for per-call config overrides. If they don't list any, suggest one agent per starting language.
 
 Write the change with `update_agent` on the dev agent, with a `version_description` naming the languages added.
 
