@@ -17,7 +17,7 @@ The rules in the cartesia-agents skill apply here too: make changes on the dev a
 The [Language](https://docs.cartesia.ai/agents/configuration.md#language) docs and the `config.language` fields in [Create Agent](https://docs.cartesia.ai/api-reference/agents/create.md) explain each field. In short:
 
 - **`primary`** is where every call starts. **`additional`** holds up to 5 more, one per base language, so `en-US` and `en-GB` can't both be set.
-- **Switching**, by default, happens only when the caller asks, that way a short phrase in another language (which could be the result of a mistake transcription) doesn't cause a switch. For instructions on having the agent switch languages more readily, (see [Instructions](#instructions-knowledge-and-tools)).
+- **Switching** happens through a system tool that is turned on automatically once `additional` has a language, and can't be configured itself. By default the agent switches only when the caller asks, so a short phrase in another language (which could be a mistaken transcription) doesn't cause a switch. To have the agent switch more readily, see [Instructions](#instructions-knowledge-and-tools).
 - **`presets`** give an exact language or locale its own `voice_id` or `normalization`. Sending `presets` replaces the whole map, so read the agent with `get_agent` and include every preset to keep.
 
 ## Decide with the user
