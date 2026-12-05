@@ -54,6 +54,14 @@ ln -s /path/to/skills ~/.cursor/plugins/local/cartesia
 
 Then reload the Cursor window. Pasting `https://cartesia.ai` shows **Add Cartesia** / **Try in Chat** only after Cursor lists the plugin and maps Cartesia domains.
 
+### Antigravity (plugin)
+
+```bash
+agy plugin install https://github.com/cartesia-ai/skills
+```
+
+The plugin registers hosted MCP at `https://mcp.cartesia.ai/mcp` (sign in via the Playground) and loads the skills in this repo.
+
 ### Updating the Claude Code plugin
 
 Update the `cartesia` marketplace:
@@ -99,11 +107,13 @@ Reload plugins:
 ## Repository layout
 
 ```text
+.antigravity-plugin/plugin.json  # Antigravity plugin (name: cartesia)
 .cursor-plugin/plugin.json   # Cursor Marketplace plugin (name: cartesia)
 .claude-plugin/
   marketplace.json           # Claude Code marketplace ("cartesia")
   plugin.json                # cartesia-skills plugin
 .mcp.json                    # hosted MCP (https://mcp.cartesia.ai/mcp)
+mcp_config.json              # hosted MCP for Antigravity
 plugin.json                  # Agent Plugins manifest
 rules/cartesia.mdc
 skills/

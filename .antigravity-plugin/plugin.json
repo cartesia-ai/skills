@@ -1,0 +1,22 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "cartesia",
+  "displayName": "Cartesia",
+  "version": "1.0.1",
+  "description": "Voice AI for agents: Sonic TTS, Ink STT, voice cloning, and Managed Agents through the hosted Cartesia MCP, plus skills for the Cartesia APIs.",
+  "author": {
+    "name": "Cartesia",
+    "email": "support@cartesia.ai",
+    "url": "https://cartesia.ai"
+  },
+  "homepage": "https://docs.cartesia.ai/tools/ai/agent-skills",
+  "repository": "https://github.com/cartesia-ai/skills",
+  "license": "MIT",
+  "keywords": ["cartesia", "tts", "stt", "sonic", "ink", "voice", "speech", "mcp", "agents"],
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "List English female Cartesia voices suitable for a podcast intro.",
+    "Generate a short TTS sample with a Cartesia voice and return a download URL.",
+    "Create a Managed Agent that greets callers and share the playground URL."
+  ]
+}
