@@ -10,7 +10,7 @@ An agent's languages are set in `config.language`, not in its instructions. This
 
 The rules in the cartesia-agents skill apply here too: make changes on the dev agent, look IDs up, and read before you write.
 
-**Check before you advise.** Read the [Language](https://docs.cartesia.ai/agents/configuration.md#language) section of the configuration docs before telling the user how switching works. When the docs don't say how something behaves, tell the user it is unknown and test it on a call. Don't present a guess as fact.
+**Check before you advise.** Read the [Language](https://docs.cartesia.ai/agents/configuration.md#language) section of the configuration docs before telling the user how switching works. Where neither the docs nor this skill cover something, suggest testing it on a call rather than presenting a guess as fact.
 
 ## How languages work
 
