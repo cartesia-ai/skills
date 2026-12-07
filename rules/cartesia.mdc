@@ -23,6 +23,8 @@ Fetch current docs before writing Cartesia code. Model IDs and `Cartesia-Version
 
 Prefer the hosted server at `https://mcp.cartesia.ai/mcp` (OAuth via the Playground). Use it to list voices, generate TTS, transcribe, clone, and manage pronunciation dictionaries. Do not treat MCP as a production SDK.
 
+The same server builds and runs Managed Agents: agents, tools, knowledge bases, test calls, phone numbers, and metrics. For that work, follow the cartesia-agents skills, starting with `cartesia-agents`.
+
 ## Language vs locale vs accent
 
 Do not collapse these:

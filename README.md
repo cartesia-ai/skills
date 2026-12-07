@@ -92,6 +92,7 @@ Reload plugins:
 | **cartesia-agents-prompting** | [`skills/cartesia-agents-prompting`](./skills/cartesia-agents-prompting) | Writing and revising a voice agent's instructions. |
 | **cartesia-agents-tools** | [`skills/cartesia-agents-tools`](./skills/cartesia-agents-tools) | Adding, changing, and debugging an agent's system, webhook, and client tools. |
 | **cartesia-agents-knowledge-base** | [`skills/cartesia-agents-knowledge-base`](./skills/cartesia-agents-knowledge-base) | Adding, organizing, editing, and testing an agent's knowledge base. |
+| **cartesia-agents-multilingual** | [`skills/cartesia-agents-multilingual`](./skills/cartesia-agents-multilingual) | Setting up the languages an agent speaks, a voice for each, and how callers switch. |
 
 ## Where to look (for LLMs and humans)
 
@@ -123,6 +124,7 @@ skills/
   cartesia-agents-prompting/ # agent instructions
   cartesia-agents-tools/     # system, webhook, and client tools
   cartesia-agents-knowledge-base/ # knowledge base documents and folders
+  cartesia-agents-multilingual/   # languages, voices per language, switching
 ```
 
 Each skill folder has a `SKILL.md` (whose YAML **`name`** matches the folder) and optional `references/`.
