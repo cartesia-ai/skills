@@ -67,7 +67,7 @@ The user builds both endpoints. A key the caller gives works even if the caller 
 
 ## Test every path
 
-Turn each path from step 1 into a test conversation in the Playground: what the caller says to take that branch, and what the agent should do there. List each path and its result in the migration report.
+Turn each path from step 1 into a test conversation in the Cartesia Playground: what the caller says to take that branch, and what the agent should do there. List each path and its result in the migration report.
 
 ## Before handing over
 
