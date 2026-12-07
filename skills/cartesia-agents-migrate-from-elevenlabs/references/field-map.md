@@ -2,16 +2,17 @@
 
 Read the source from an ElevenLabs agent export ([export.md](export.md) says how to get one). Cartesia's `create_agent` and `create_agent_tool` schemas name the Cartesia fields and their ranges. This file covers only what those don't tell you.
 
-Anything not covered here or in the list below has no direct equivalent. Don't guess one: add it to the migration report.
+Both platforms change often, so treat this file as a starting point. For an ElevenLabs setting this file doesn't cover, work out what it does for the caller, then look in Cartesia's current schemas and docs for a way to get the same result: a config field, a tool, the instructions, or the user's own endpoint. Report it as unmatched only after looking, and don't invent a field that isn't in the schema.
 
 ## Carries over unchanged
 
-The system prompt and its `{{variables}}`, test values for dynamic variables, timezone, ASR keywords, speech speed, primary and additional languages, and webhook and client tool definitions, including their parameter schemas, headers, and response assignments.
+The system prompt and its `{{variables}}`, test values for dynamic variables, timezone, ASR keywords, speech speed, and webhook and client tool definitions, including their parameter schemas, headers, and response assignments.
 
 ## Convert these
 
 - **First message:** `""` means the agent waits for the caller; send `initial_message: null`.
-- **First-message interruptions:** `disable_first_message_interruptions: true` becomes `initial_message_interruptions: "ignore"`.
+- **First-message interruptions:** Cartesia's `initial_message_interruptions` has three options. `allow` lets the caller cut the first message off. `ignore` plays it in full and drops what the caller said over it. `respond_after` plays it in full, then answers what the caller said. ElevenLabs uses two flags: `disable_first_message_interruptions: false` becomes `allow`. When it's `true`, `turn.transcribe_on_disabled_interruptions: true` (the caller's speech is still transcribed) becomes `respond_after`, and `false` becomes `ignore`. That flag also covers other times interruptions are off, such as during tools, so confirm the choice with the user.
+- **Languages:** `language` becomes `language.primary`, and the keys of `language_presets` become `language.additional`, at most 5 and one per base language. Each preset's `overrides.tts.voice_id` is an ElevenLabs voice, so pick a Cartesia voice for that language and set it in `language.presets`. Callers switch language through a built-in tool that turns on once `additional` has a language, so ElevenLabs' `language_detection` tool needs nothing. The cartesia-agents-multilingual skill covers voices, switching, and testing each language.
 - **`-1` means off or no limit in ElevenLabs.** Max tokens `-1` becomes `null`. The silence end-call timer can't be turned off in Cartesia, so `-1` becomes its maximum.
 - **Out-of-range values:** clamp them to the range in the Cartesia schema and say so in the report.
 - **Model:** match `prompt.llm` against Cartesia's `list_agent_models`. ElevenLabs separates version numbers with dashes (`claude-sonnet-4-6`) and Cartesia with dots (`claude-sonnet-4.6`). If nothing matches, ask the user to pick from the list.
@@ -23,9 +24,24 @@ The system prompt and its `{{variables}}`, test values for dynamic variables, ti
 - **System tools** are under `conversation_config.agent.prompt.built_in_tools`. `play_keypad_touch_tone` is Cartesia's `send_dtmf`. `end_call`, `skip_turn`, `voicemail_detection`, and `transfer_to_number` keep their names. Their settings keep their names too, except `voicemail_message`, which becomes `message`, and each transfer's `transfer_destination`, which becomes `destination`.
 - **`soft_timeout_config` is not a silence timer.** It plays a filler line while the LLM is slow. The caller-silence check-in is `turn.turn_timeout`.
 - **Header variables:** a header written as `{"variable_name": ...}` becomes `{"type": "dynamic_variable", "name": ...}`.
+- **Knowledge base in the prompt:** a document with `usage_mode: "prompt"` is pasted into ElevenLabs' prompt on every call, while Cartesia's knowledge base is searched when the agent needs it. Put short documents the agent must always know into `instructions`, and upload the rest as knowledge base documents.
+- **ElevenLabs' default personality:** when `ignore_default_personality` is `false`, ElevenLabs adds its own personality text that the export doesn't include, so the agent may sound different on Cartesia. Tell the user, and if they want to keep how it sounded, ask them to describe it and add that to `instructions`.
+- **Realtime voice mode:** a `realtime_model` means ElevenLabs picked the speech recognition, LLM, and voice as one bundle. Pick a model from Cartesia's `list_agent_models` and a voice as for any other agent.
+- **Call analytics:** ElevenLabs' `sentiment_analysis` and `topic_discovery` become Cartesia agent metrics that ask the same questions of each call.
 
 ## Fetch separately
 
 - **Tools:** the ElevenLabs dashboard copy has the agent's tools in full in `prompt.tools`; other exports and workflow nodes list only ids. Read each missing one with ElevenLabs' `GET /v1/convai/tools/{tool_id}`, create it with Cartesia's `create_agent_tool`, and attach the new ids.
 - **Knowledge base:** `prompt.knowledge_base` only has locators. Download each document with ElevenLabs' `GET /v1/convai/knowledge-base/{id}/content` and upload it with Cartesia's `create_knowledge_documents`. Locators of type `folder` become Cartesia folders.
 - **Credentials:** ElevenLabs exports a secret as `{"secret_id": ...}`, never its value, and the Cartesia MCP can't send credentials. Create the tool or custom LLM without the secret, and list each one in the report so the user can add it in the Cartesia Playground.
+
+## Same result, different setup
+
+These ElevenLabs settings have no field of the same kind on Cartesia. Use the alternative, check Cartesia's docs for anything newer, and note the change in the migration report.
+
+- **`enable_parallel_tool_calls`:** if the agent always needs several lookups together, combine them into one endpoint and one webhook tool.
+- **A tool's `interruption_mode` or `tool_call_sound`:** use the tool's `pre_tool_speech` to tell the caller what's happening, and `execution_mode: "async"` to keep talking while a slow tool runs.
+- **A tool's `tool_error_handling_mode`:** have the endpoint return an error the agent can explain, and say in the tool description what the agent should do when the tool fails.
+- **`cascade_timeout_seconds`:** Cartesia's fallback models take over on their own, with no wait to set. Keep `fallback_strategy` and tell the user.
+- **`conversation.max_duration_seconds`:** on outbound calls and call batches, set Cartesia's `max_call_duration_minutes` when creating them. Inbound calls have no limit to set, so tell the user and, if it matters, have the instructions wrap the call up.
+- **A language preset's `first_message_translation` or `overrides.agent`:** Cartesia's presets set only the voice and how numbers and dates are read. Write the first message so it works for every caller, such as offering the other languages, or, for web calls, set `initial_message` per call in the session's `config_overrides`. The cartesia-agents-multilingual skill covers both.
