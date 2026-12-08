@@ -12,7 +12,7 @@ If the Cartesia MCP tools (`list_agents`, `create_agent`, ...) are not available
 
 Related skills:
 
-- **cartesia-agents-intake**: work out what a new agent should do before building it, or bring one over from another platform.
+- **cartesia-agents-intake**: settle what an agent should achieve and how to judge it before building, for a new agent or one brought over from another platform.
 - **cartesia-agents-prompting**: write or revise an agent's `config.instructions`.
 - **cartesia-agents-tools**: add, change, and debug system, webhook, and client tools.
 - **cartesia-agents-knowledge-base**: add, organize, edit, and test knowledge base documents.
@@ -34,7 +34,7 @@ Related skills:
 
 ## Start a new agent
 
-1. If the user has not said clearly what the agent is for, or is bringing one over from another platform, use the cartesia-agents-intake skill first. Build with the defaults agreed for open questions, tell the user which ones you used, and revisit each one once they answer it.
+1. If the user has not said clearly what the agent is for, or is bringing one over from another platform, use the cartesia-agents-intake skill first. For an ElevenLabs agent, the cartesia-agents-migrate-from-elevenlabs skill handles the move; use intake alongside it if the user's goals aren't clear. Build with the defaults agreed for open questions, tell the user which ones you used, and revisit each one once they answer it.
 2. Pick a model with `list_agent_models` and a voice with `list_voices`, querying for the persona and language.
 3. Write `config.instructions` and `config.initial_message` with the cartesia-agents-prompting skill.
 4. For anything that differs per caller, use `{{variable}}` placeholders with sample values in `config.dynamic_variable_placeholders`. Test calls use the samples; production calls never do.

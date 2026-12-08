@@ -88,7 +88,7 @@ Reload plugins:
 |-------|------|----------|
 | **cartesia-api** | [`skills/cartesia-api`](./skills/cartesia-api) | **Application code**: REST/WebSocket, Sonic TTS, Ink STT, voices, SDKs, optional MCP. |
 | **cartesia-agents** | [`skills/cartesia-agents`](./skills/cartesia-agents) | **Managed Agents** through the Cartesia MCP: build an agent, test and review each change on a dev agent, and go live. |
-| **cartesia-agents-intake** | [`skills/cartesia-agents-intake`](./skills/cartesia-agents-intake) | Working out what a voice agent should do before building it, or bringing one over from another platform. |
+| **cartesia-agents-intake** | [`skills/cartesia-agents-intake`](./skills/cartesia-agents-intake) | Settling what a voice agent should achieve and how to judge it, for a new agent or one brought over from another platform. |
 | **cartesia-agents-prompting** | [`skills/cartesia-agents-prompting`](./skills/cartesia-agents-prompting) | Writing and revising a voice agent's instructions. |
 | **cartesia-agents-tools** | [`skills/cartesia-agents-tools`](./skills/cartesia-agents-tools) | Adding, changing, and debugging an agent's system, webhook, and client tools. |
 | **cartesia-agents-knowledge-base** | [`skills/cartesia-agents-knowledge-base`](./skills/cartesia-agents-knowledge-base) | Adding, organizing, editing, and testing an agent's knowledge base. |
