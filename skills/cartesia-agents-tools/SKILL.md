@@ -87,7 +87,7 @@ When the model calls a webhook tool, Cartesia sends an HTTPS request and gives t
 - **A fixed value** that is the same on every request, such as an API version or account ID. Set `constant_value`. The model never sees or changes it.
 - **A dynamic variable** that is already known: passed in when the call started, such as a customer ID on an outbound call, or saved from an earlier tool's response (see Responses). Set `dynamic_variable` to its name. If it has no value when the tool runs, Cartesia doesn't send the request and tells the model the tool failed.
 
-Leave the model only what the caller says. Every value it fills in is one it can get wrong, so anything already known should be a fixed value or a dynamic variable.
+Leave the model only what the caller says. Every value it fills in is one it can get wrong, so anything already known should be a fixed value or a dynamic variable. List only the parameters the model fills in under `required`: a tool that marks a fixed value or dynamic variable as required is rejected.
 
 **Credentials.** The MCP cannot send them. Create the tool without `authentication` or secret headers, then have the user add the bearer token, basic auth, or API key header at [play.cartesia.ai/tools](https://play.cartesia.ai/tools). Never put a credential in a plain header value. When updating a tool that has credentials, send the secret objects back as `get_agent_tool` returned them to keep them.
 

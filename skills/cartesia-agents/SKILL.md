@@ -63,6 +63,10 @@ Repeat until the user is happy:
 2. **Test it.** The agent must be tested by a person. Ask the user whether they'd rather talk to it in the browser or take a call on their phone. For the browser, send them the `playground_url`. For a phone call, ask for their phone number in plain words, convert it to the `+` and country code format yourself (`+14155551234`), and read it back to confirm. Find a number to call from with `list_phone_numbers` (or get one, see [Go live](#go-live)), then call `create_agent_calls` with the dev agent and a short `max_call_duration_minutes`.
 
    Suggest what to try: the normal path, and the case the change was meant to fix. Before a larger change, also try a caller who goes off topic, interrupts, gives wrong details, or asks for a human. If success checks were agreed at intake, test against them.
+
+   Cartesia doesn't simulate callers or run tests automatically. If the user wants automated tests, one option is a second agent that plays the caller and calls the agent under test. Use only numbers the user sets aside for testing, and never reassign a number another agent answers. A person still tries each change before it goes live.
+
+   A caller agent is hard to refine: it needs tuning of its own before its calls tell you much about the agent under test. Save it for improving an agent that already works. For a new agent, a few manual test calls covering the main scenarios usually verify most of the conversation flow.
 3. **Review the call.** See [Review a call](#review-a-call). Check whether the change did what it was meant to and whether anything else got worse.
 4. **Decide with the user.**
    - Keep: go back to step 1 for the next change, or go live.
