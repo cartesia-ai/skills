@@ -28,6 +28,8 @@ The system prompt and its `{{variables}}`, test values for dynamic variables, ti
 - **ElevenLabs' default personality:** when `ignore_default_personality` is `false`, ElevenLabs adds its own personality text that the export doesn't include, so the agent may sound different on Cartesia. Tell the user, and if they want to keep how it sounded, ask them to describe it and add that to `instructions`.
 - **Realtime voice mode:** a `realtime_model` means ElevenLabs picked the speech recognition, LLM, and voice as one bundle. Pick a model from Cartesia's `list_agent_models` and a voice as for any other agent.
 - **Call analytics:** ElevenLabs' `sentiment_analysis` and `topic_discovery` become Cartesia agent metrics that ask the same questions of each call.
+- **Batch calls** aren't part of the agent export. Recreate upcoming ones against the new agent with Cartesia's `create_call_batch`.
+- **Phone numbers:** the export's `phone_numbers` lists the numbers on the agent. Twilio numbers come in through a Twilio provider, and SIP numbers, including Exotel's, through a SIP trunk provider. Have the user link the provider in the Cartesia Playground, then import each number with Cartesia's `import_phone_number` and the new agent's id.
 
 ## Fetch separately
 
@@ -45,3 +47,18 @@ These ElevenLabs settings have no field of the same kind on Cartesia. Use the al
 - **`cascade_timeout_seconds`:** Cartesia's fallback models take over on their own, with no wait to set. Keep `fallback_strategy` and tell the user.
 - **`conversation.max_duration_seconds`:** on outbound calls and call batches, set Cartesia's `max_call_duration_minutes` when creating them. Inbound calls have no limit to set. The agent can't tell how long a call has run, so to keep calls short, have the instructions start wrapping up once the call reaches a set point in the conversation, such as after the main task is done. If the user needs a hard cutoff, add a webhook tool that sends `{{system__conversation_id}}` to the user's endpoint, which reads the call's `start_time` from Cartesia's `GET /agents/calls/{call_id}` and returns the minutes elapsed. Have the instructions call it and end the call past the limit.
 - **A language preset's `first_message_translation` or `overrides.agent`:** Cartesia's presets set only the voice and how numbers and dates are read. To start calls in different languages, follow "A starting language per call" in the cartesia-agents-multilingual skill: web calls set `language`, `initial_message`, and the voice per call in the session's `config_overrides`, and phone calls use one agent per starting language, since outbound calls take only dynamic variables. Otherwise, write one first message that works for every caller, such as offering the other languages.
+- **MCP servers (`mcp_server_ids`) and code tools:** Cartesia agents call only webhook, client, and system tools. Have the user build a self-hosted endpoint that does what the MCP server or code did, and point a webhook tool at it for each action the agent takes. The code's secrets move to that endpoint.
+- **The ElevenLabs widget:** Cartesia has no client components to embed. For calls in a browser, the user's server creates a Cartesia WebRTC or WebSocket session, and the user builds the page around it.
+- **Voice settings** (`stability`, `similarity_boost`, and the like): set the voice's `emotion`, `speed`, and `volume` in Cartesia's agent config, and have the user try them in the Cartesia Playground. If the prompt asks the LLM to write ElevenLabs audio tags such as `[laughs]`, or `expressive_mode` is on, tell the user those tags are ElevenLabs-specific and remove the instructions with their OK. If the user wants tags on Cartesia, point them to Cartesia's [SSML tags](https://docs.cartesia.ai/build-with-cartesia/capability-guides/ssml-tags.md) and pass on the docs' caveat: the volume, speed, and emotion tags are in beta and subject to change. Don't add tags or strip brackets from the prompt on your own.
+- **Branches and traffic splits:** each branch becomes a version of the agent, and Cartesia's traffic allocations (`PUT /agents/{agent_id}/traffic-allocation`) split new calls between versions. They're only in the Cartesia API, with no Playground page or MCP tool, so tell the user to set the split up through the API.
+- **Platform settings** (guardrails, retention, auth allowlist, concurrency limits, hold queue): write the guardrails the agent relied on into `instructions`, and list each other setting the agent used in the migration report.
+
+## Not available on Cartesia
+
+Cartesia agents are voice-only, so these don't carry over. Say so plainly in the migration report:
+
+- Text-only chat (`conversation.text_only`).
+- WhatsApp (`whatsapp_accounts`) and SMS.
+- File uploads (`conversation.file_input`).
+
+Describe Cartesia as it is today, and don't promise features. A user who wants to know what's coming or to request a feature can check Cartesia's docs at https://docs.cartesia.ai or contact Cartesia support.
