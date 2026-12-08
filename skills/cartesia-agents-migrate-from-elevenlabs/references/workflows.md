@@ -20,8 +20,8 @@ A Cartesia agent has one prompt, so an ElevenLabs `workflow` becomes one agent w
 
 | ElevenLabs | Flattened |
 | --- | --- |
-| Base prompt (`conversation_config.agent.prompt.prompt`) | Identity, Speaking Rules, Guardrails, and Context, written as the cartesia-agents-prompting skill describes. |
-| `override_agent` | Its `additional_prompt` becomes a goal in Objectives. Its `additional_tool_ids` and `additional_knowledge_base` join the agent's tools and knowledge base. |
+| Base prompt | Identity, Speaking Rules, Guardrails, and Context, written as the cartesia-agents-prompting skill describes. |
+| Subagent node (`override_agent`) | Its extra prompt becomes a goal in Objectives. Its extra tools and knowledge base documents join the agent's. |
 | Edge with an `llm` condition | A sentence in Objectives: what must be true before the agent moves on. Write a backward condition as its own sentence. |
 | Edge with an `expression` condition | A webhook tool that makes the decision. See [Move logic to an endpoint](#move-logic-to-an-endpoint). |
 | `say` | A literal message becomes a line the agent says in those words; a prompt becomes an instruction for that point in the call. |
@@ -39,7 +39,7 @@ Objectives hold goals and preconditions, not numbered steps. Keep an order only 
 ## What the graph guaranteed
 
 - **Tool scoping.** Every tool is available for the whole call. Say in Objectives when each one applies. A tool that changes something irreversible, such as a refund or a cancellation, needs its own checks at the endpoint; tell the user, since a prompt can't enforce it.
-- **Per-node voice or model.** One agent has one voice and one model. Use the base agent's, and list the stages that used another in the migration report.
+- **Per-node voice or model.** One agent has one voice and one model. Use the base agent's, and tell the user which stages used another.
 - **End outcomes.** `end` nodes marked success or failure become an agent metric that scores the same outcome, if the user tracks it.
 
 ## Move logic to an endpoint
@@ -71,14 +71,14 @@ Suggest this only after a single flattened prompt and a split into agents have b
 
 1. Keep identity, speaking rules, and guardrails in `instructions`, and put `{{stage_instructions}}` where the current stage's goals go.
 2. Add a webhook tool, such as `go_to_stage`, whose parameter is the stage to move to, as an enum of stage names. The user's endpoint returns that stage's instructions, and an assignment saves them to `stage_instructions`. Once the tool returns, the new text replaces the old in the instructions for the rest of the call.
-3. Pass the first stage's text in before the call, through a pre-call webhook or the call's dynamic variables. A reference with no value stays in the instructions as written. Set it in `dynamic_variable_placeholders` for Playground tests.
+3. Pass the first stage's text in before the call, through a pre-call webhook or the call's dynamic variables, so `{{stage_instructions}}` has a value from the first turn; a reference with no value reaches the model as the literal text `{{stage_instructions}}`. Keep each stage's text short, since a call's variables share a size limit. Set it in `dynamic_variable_placeholders` for Playground tests.
 4. Have the endpoint refuse a move the workflow's edges didn't allow, so the graph's rules still hold.
 
 The user builds the endpoint and keeps each stage's prompt there. Test a stage change on a call before relying on it.
 
 ## Test every path
 
-Turn each path from step 1 into a test conversation in the Cartesia Playground: what the caller says to take that branch, and what the agent should do there. List each path and its result in the migration report.
+Turn each path from step 1 into a test conversation in the Cartesia Playground: what the caller says to take that branch, and what the agent should do there. Tell the user each path and its result.
 
 ## Before handing over
 
