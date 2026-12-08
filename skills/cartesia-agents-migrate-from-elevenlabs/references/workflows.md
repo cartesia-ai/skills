@@ -1,6 +1,6 @@
 # Flattening ElevenLabs workflows
 
-A Cartesia agent has one prompt, so an ElevenLabs `workflow` becomes one agent whose instructions cover every stage. Flatten every workflow. ElevenLabs subagent nodes already share the full conversation history, so one agent keeps the same context; what changes is that the graph's guarantees become instructions, tools, or endpoints.
+A Cartesia agent has one prompt, so an ElevenLabs `workflow` becomes one agent whose instructions cover every stage. Flatten every workflow. If one agent can't hold the stages, split it into agents that transfer calls, and only if neither works, serve each stage's prompt from an endpoint. ElevenLabs subagent nodes already share the full conversation history, so one agent keeps the same context; what changes is that the graph's guarantees become instructions, tools, or endpoints.
 
 ## Before writing the prompt
 
@@ -64,6 +64,17 @@ Everything the receiving agent needs from before the transfer is either relayed 
 3. The receiving agent's initial message works whether or not the lookup returned anything. If it returned nothing, the agent asks again.
 
 The user builds both endpoints. A key the caller gives works even if the caller ID changes on the transfer; test a transfer before relying on the caller ID.
+
+## Last resort: serve each stage's prompt from an endpoint
+
+Suggest this only after a single flattened prompt and a split into agents have both been ruled out, such as when the stages' instructions are too long or conflicting to hold at once and the call moves back and forth between them. The agent stays one agent, and its stage instructions change during the call:
+
+1. Keep identity, speaking rules, and guardrails in `instructions`, and put `{{stage_instructions}}` where the current stage's goals go.
+2. Add a webhook tool, such as `go_to_stage`, whose parameter is the stage to move to, as an enum of stage names. The user's endpoint returns that stage's instructions, and an assignment saves them to `stage_instructions`. Once the tool returns, the new text replaces the old in the instructions for the rest of the call.
+3. Pass the first stage's text in before the call, through a pre-call webhook or the call's dynamic variables. A reference with no value stays in the instructions as written. Set it in `dynamic_variable_placeholders` for Playground tests.
+4. Have the endpoint refuse a move the workflow's edges didn't allow, so the graph's rules still hold.
+
+The user builds the endpoint and keeps each stage's prompt there. Test a stage change on a call before relying on it.
 
 ## Test every path
 
