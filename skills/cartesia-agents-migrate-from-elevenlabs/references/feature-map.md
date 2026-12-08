@@ -15,7 +15,7 @@ For any setting, work out what it does for the caller, then look in Cartesia's c
 - **Webhook and client tools,** with their parameters, headers, and response assignments. See the cartesia-agents-tools skill.
 - **Knowledge base:** download each document and folder from ElevenLabs and upload it with the cartesia-agents-knowledge-base skill. Documents ElevenLabs pastes into the prompt on every call are searched when needed on Cartesia, so put short ones the agent must always know into `instructions`.
 - **Pre-call (conversation initiation) webhook:** becomes Cartesia's pre-call webhook.
-- **Post-call webhook:** becomes a Cartesia event webhook, which the user creates in the Cartesia Playground. Its payload and signing differ, so the user's receiver needs changes, and it has no evaluation results or audio.
+- **Post-call webhook:** becomes a Cartesia event webhook. Create it with `create_event_webhook`, which sets a placeholder secret, and have the user set the real secret in the Cartesia Playground. Its payload and signing differ, so the user's receiver needs changes, and it has no evaluation results or audio.
 - **Evaluation criteria, data collection, and call analytics:** become agent metrics that ask the same questions of each call.
 - **Phone numbers:** the user links their Twilio account or SIP trunk (Exotel included) in the Cartesia Playground, then each number is imported with `import_phone_number`. Do this only when going live.
 - **Batch calls** aren't in the agent export. Recreate upcoming ones against the new agent with `create_call_batch`.
