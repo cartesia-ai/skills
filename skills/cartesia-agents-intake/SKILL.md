@@ -1,18 +1,24 @@
 ---
 name: cartesia-agents-intake
-description: Work out what a Cartesia voice agent should do before building it, and write it up as an agent brief. Use when the user wants a new voice agent, phone agent, or receptionist but has only a rough idea ("I want an agent that books appointments"), or is brainstorming what an agent could do. Once the brief is agreed, build the agent with the cartesia-agents skill.
+description: The questions a Cartesia voice agent needs answered before it's built, and how to work through them with the user. Use when the user wants a new voice agent, phone agent, or receptionist but has only a rough idea ("I want an agent that books appointments"), is brainstorming what an agent could do, or is bringing an agent over from another platform that can't be imported directly. Once the answers are agreed, build the agent with the cartesia-agents skill.
 ---
 
 # Voice agent intake
 
-Most weak voice agents come from a vague goal, not a weak prompt. Before building anything, agree with the user on what the agent is for and how they will know it works, then write that down as an agent brief. The brief drives the agent's instructions and the test calls, and its success checks are the goal every change is judged against.
+Most weak voice agents come from a vague goal, not a weak prompt. Before building, the user should be able to say what the agent is for, how a good call goes, and how they'll know it works. The questions below cover what a Cartesia agent needs. Use them as a checklist and a place to start brainstorming, not as a form.
 
-## How to run the intake
+## When to use it
+
+- **A new agent from a rough idea.** Work through the questions with the user.
+- **An agent from another platform.** Ask for what the user has: the prompt, a config export, call flow diagrams, scripts, the tools it calls and what they do, knowledge files, and transcripts of a few real calls. Answer what you can from those, then ask only about the gaps: things the old agent did that aren't written down, and features that work differently on Cartesia (the cartesia-agents skill lists what an agent can use). Real call transcripts also make good test calls.
+- **A builder who already has the answers.** Skip what they've covered. Confirm the objective and success checks, and ask only about what the build still needs.
+
+## How to run it
 
 - Ask two or three questions at a time, not a form. Start with purpose and callers; the rest often follows.
 - Propose answers instead of asking open questions when you can make a sensible guess: "Most clinics transfer billing questions to the front desk. Should this one?"
-- Use what the user already gave you, including documents, a website, or an existing script. Don't ask for it again.
-- Stop asking once every section of the brief has an answer or an agreed default. Mark anything still unknown as an open question rather than blocking on it.
+- Use what the user already gave you, including documents, a website, or an existing agent. Don't ask for it again.
+- Stop once each area below has an answer or an agreed default. Note anything still unknown with the default you'll build with, rather than blocking on it.
 
 ## What to find out
 
@@ -21,11 +27,14 @@ Most weak voice agents come from a vague goal, not a weak prompt. Before buildin
 - What does a successful call achieve? Name the one outcome that matters most.
 - Inbound, outbound, or both? Phone, web, or inside the user's app?
 
-**Scope**
+**Conversation flow**
+- How a good call goes, step by step: who speaks first, the order of the main tasks, and how it ends.
 - The main tasks, and what each needs before the agent can finish it.
+- When it ends the call.
+
+**Scope**
 - What the agent must not do or discuss, and what it says when asked.
 - When it hands off to a person, how (transfer to which number), and what happens out of hours.
-- When it ends the call.
 
 **Information**
 - What it must collect from the caller, and in what form (name spelled out, date of birth, order number).
@@ -48,57 +57,25 @@ Most weak voice agents come from a vague goal, not a weak prompt. Before buildin
 - Three to five checks that a reviewer could answer yes or no about any call, such as "Did the agent confirm the appointment time before ending?"
 - The calls that would worry the user most.
 
-## Write the brief
+## Agree, then build
 
-Summarize what you heard in two or three sentences and ask whether that is the agent they want. Then write the brief, in the conversation or as a file if the user is working in a repo:
+Before building, play back in a few lines the objective, the conversation flow, and the success checks, plus any defaults you're using for open questions, and ask whether that's the agent they want.
 
-```markdown
-# <Agent name> brief
+Then put the answers into the agent. The agent's configuration on Cartesia is the record of what it does, so don't keep a second document that describes the same thing; the two drift apart.
 
-## Purpose
-<who it speaks for, who it talks to, the main outcome, channel>
+| Answer | Where it goes |
+|---|---|
+| Purpose, flow, scope, voice and manner, constraints | `config.instructions` and `config.initial_message` (cartesia-agents-prompting) |
+| Handoffs and ending the call | System tools, and when to use them in the instructions |
+| Short fixed facts | The instructions |
+| Longer material | The knowledge base (cartesia-agents-knowledge-base) |
+| Per-caller values | `{{variables}}` in the instructions |
+| Systems to look up or change | Webhook or client tools (cartesia-agents-tools); an event webhook to hear about calls |
+| Voice and language | The agent's voice and model |
+| Success checks and worrying calls | Test calls, and evaluation metrics (cartesia-agents-metrics) |
 
-## What a good call covers
-- <opening: introduction, or caller speaks first>
-- <task>: <what it needs, and what a good outcome is>
-- <how the call ends>
-
-## Out of scope
-- <topic>: <what the agent says instead>
-
-## Handoffs and ending
-- Transfer to <number> when <condition>
-- End the call when <condition>
-
-## Collect
-- <field>: <format and how to confirm it>
-
-## Knowledge
-- In the instructions: <short fixed facts>
-- In the knowledge base: <documents>
-- Per caller: <{{variables}}>
-
-## Integrations
-- <tool>: <system, what it reads or changes, when to call it>
-
-## Voice
-<persona, tone, language>
-
-## Constraints
-- <compliance item>
-
-## Success checks
-- <yes-or-no check>
-
-## Test calls
-- <scenario>: <what should happen>
-
-## Open questions
-- <unknown, and the default used until it is answered>
-```
-
-Turn each success check into at least one test call, including the calls the user worries about most.
+If the user wants a write-up, for a customer or their team, write one in the format they ask for, and tell them the agent's configuration is what runs: they'll need to keep the write-up in step with it.
 
 ## Next
 
-Once the user agrees the brief, build the agent with the cartesia-agents skill, and write its instructions from the brief with the cartesia-agents-prompting skill.
+Build the agent with the cartesia-agents skill, writing its instructions with the cartesia-agents-prompting skill. Use the success checks and worrying calls as its first test calls, and turn the checks into metrics once it takes real calls.

@@ -12,12 +12,13 @@ If the Cartesia MCP tools (`list_agents`, `create_agent`, ...) are not available
 
 Related skills:
 
-- **cartesia-agents-intake**: work out what a new agent should do before building it.
+- **cartesia-agents-intake**: work out what a new agent should do before building it, or bring one over from another platform.
 - **cartesia-agents-prompting**: write or revise an agent's `config.instructions`.
 - **cartesia-agents-tools**: add, change, and debug system, webhook, and client tools.
 - **cartesia-agents-knowledge-base**: add, organize, edit, and test knowledge base documents.
 - **cartesia-agents-multilingual**: set up the languages an agent speaks and a voice for each.
 - **cartesia-agents-migrate-from-elevenlabs**: move an ElevenLabs agent to a Managed Agent.
+- **cartesia-agents-metrics**: measure how an agent performs across many calls with evaluation metrics.
 
 ## Rules
 
@@ -33,7 +34,7 @@ Related skills:
 
 ## Start a new agent
 
-1. If the user has not said clearly what the agent is for, use the cartesia-agents-intake skill first. It ends with an agent brief. Build with the defaults listed under the brief's open questions, tell the user which ones you used, and revisit each one once they answer it.
+1. If the user has not said clearly what the agent is for, or is bringing one over from another platform, use the cartesia-agents-intake skill first. Build with the defaults agreed for open questions, tell the user which ones you used, and revisit each one once they answer it.
 2. Pick a model with `list_agent_models` and a voice with `list_voices`, querying for the persona and language.
 3. Write `config.instructions` and `config.initial_message` with the cartesia-agents-prompting skill.
 4. For anything that differs per caller, use `{{variable}}` placeholders with sample values in `config.dynamic_variable_placeholders`. Test calls use the samples; production calls never do.
@@ -61,7 +62,7 @@ Repeat until the user is happy:
    Only changes to the agent itself (`create_agent`, `update_agent`, and the attach and detach tools) create versions. Edits to a tool, a knowledge document or folder, or an event webhook take effect for every agent that uses it, with no version to roll back to. Before editing one, check which agents use it (`get_agent_tool` with `expand`, `get_knowledge_folder`), and prefer creating a new one and attaching it to the dev agent.
 2. **Test it.** The agent must be tested by a person. Ask the user whether they'd rather talk to it in the browser or take a call on their phone. For the browser, send them the `playground_url`. For a phone call, ask for their phone number in plain words, convert it to the `+` and country code format yourself (`+14155551234`), and read it back to confirm. Find a number to call from with `list_phone_numbers` (or get one, see [Go live](#go-live)), then call `create_agent_calls` with the dev agent and a short `max_call_duration_minutes`.
 
-   Suggest what to try: the normal path, and the case the change was meant to fix. Before a larger change, also try a caller who goes off topic, interrupts, gives wrong details, or asks for a human. If there is a brief, use its test calls and success checks.
+   Suggest what to try: the normal path, and the case the change was meant to fix. Before a larger change, also try a caller who goes off topic, interrupts, gives wrong details, or asks for a human. If success checks were agreed at intake, test against them.
 3. **Review the call.** See [Review a call](#review-a-call). Check whether the change did what it was meant to and whether anything else got worse.
 4. **Decide with the user.**
    - Keep: go back to step 1 for the next change, or go live.
@@ -88,7 +89,7 @@ Repeat until the user is happy:
 | Hung up early or never hung up | `end_reason`, the end call system tool, and when the instructions say to end |
 | Blank `{{variables}}` | The call's `dynamic_variables`. Sample values only apply to test calls |
 
-To check behavior across many calls, create a metric with `create_agent_metric` whose prompt asks one yes-or-no question, such as "Did the agent read the appointment time back to the caller?". Attach it with `attach_agent_metric` and read scores with `list_agent_metric_results`. Metrics only score calls that finish after they are attached.
+To check behavior across many calls, use an evaluation metric: a prompt that asks one question about each finished call, such as "Did the agent read the appointment time back to the caller?". See the cartesia-agents-metrics skill.
 
 ## Add capabilities
 

@@ -88,12 +88,13 @@ Reload plugins:
 |-------|------|----------|
 | **cartesia-api** | [`skills/cartesia-api`](./skills/cartesia-api) | **Application code**: REST/WebSocket, Sonic TTS, Ink STT, voices, SDKs, optional MCP. |
 | **cartesia-agents** | [`skills/cartesia-agents`](./skills/cartesia-agents) | **Managed Agents** through the Cartesia MCP: build an agent, test and review each change on a dev agent, and go live. |
-| **cartesia-agents-intake** | [`skills/cartesia-agents-intake`](./skills/cartesia-agents-intake) | Working out what a new voice agent should do, written up as an agent brief. |
+| **cartesia-agents-intake** | [`skills/cartesia-agents-intake`](./skills/cartesia-agents-intake) | Working out what a voice agent should do before building it, or bringing one over from another platform. |
 | **cartesia-agents-prompting** | [`skills/cartesia-agents-prompting`](./skills/cartesia-agents-prompting) | Writing and revising a voice agent's instructions. |
 | **cartesia-agents-tools** | [`skills/cartesia-agents-tools`](./skills/cartesia-agents-tools) | Adding, changing, and debugging an agent's system, webhook, and client tools. |
 | **cartesia-agents-knowledge-base** | [`skills/cartesia-agents-knowledge-base`](./skills/cartesia-agents-knowledge-base) | Adding, organizing, editing, and testing an agent's knowledge base. |
 | **cartesia-agents-multilingual** | [`skills/cartesia-agents-multilingual`](./skills/cartesia-agents-multilingual) | Setting up the languages an agent speaks, a voice for each, and how callers switch. |
 | **cartesia-agents-migrate-from-elevenlabs** | [`skills/cartesia-agents-migrate-from-elevenlabs`](./skills/cartesia-agents-migrate-from-elevenlabs) | Moving an ElevenLabs agent to a Managed Agent, with a report of what changed. |
+| **cartesia-agents-metrics** | [`skills/cartesia-agents-metrics`](./skills/cartesia-agents-metrics) | Measuring an agent across many calls with evaluation metrics. |
 
 ## Where to look (for LLMs and humans)
 
@@ -121,12 +122,13 @@ rules/cartesia.mdc
 skills/
   cartesia-api/              # HTTP/WebSocket, SDKs, optional MCP
   cartesia-agents/           # Managed Agents through the Cartesia MCP
-  cartesia-agents-intake/    # agent brief before building
+  cartesia-agents-intake/    # questions to answer before building
   cartesia-agents-prompting/ # agent instructions
   cartesia-agents-tools/     # system, webhook, and client tools
   cartesia-agents-knowledge-base/ # knowledge base documents and folders
   cartesia-agents-multilingual/   # languages, voices per language, switching
   cartesia-agents-migrate-from-elevenlabs/ # ElevenLabs agents to Managed Agents
+  cartesia-agents-metrics/   # evaluation metrics and results
 ```
 
 Each skill folder has a `SKILL.md` (whose YAML **`name`** matches the folder) and optional `references/`.
