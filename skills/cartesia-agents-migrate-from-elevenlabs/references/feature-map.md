@@ -13,7 +13,7 @@ For any setting, work out what it does for the caller, then look in Cartesia's c
 - **Languages:** the default language and the extra languages carry over, with a Cartesia voice picked for each. Callers switch through a built-in tool that turns on once there's a second language, so ElevenLabs' language detection tool needs nothing. See the cartesia-agents-multilingual skill.
 - **System tools:** end call, skip turn, voicemail detection, keypad tones (Cartesia's `send_dtmf`), and transfer to number.
 - **Webhook and client tools,** with their parameters, headers, and response assignments. See the cartesia-agents-tools skill.
-- **Knowledge base:** download each document and folder from ElevenLabs and upload it with the cartesia-agents-knowledge-base skill. Documents ElevenLabs pastes into the prompt on every call are searched when needed on Cartesia, so put short ones the agent must always know into `instructions`.
+- **Knowledge base:** see [Knowledge base](#knowledge-base) below.
 - **Pre-call (conversation initiation) webhook:** becomes Cartesia's pre-call webhook.
 - **Post-call webhook:** becomes a Cartesia event webhook. Create it with `create_event_webhook`, which sets a placeholder secret, and have the user set the real secret in the Cartesia Playground. Its payload and signing differ, so the user's receiver needs changes, and it has no evaluation results or audio.
 - **Evaluation criteria, data collection, and call analytics:** become agent metrics that ask the same questions of each call.
@@ -33,6 +33,7 @@ For any setting, work out what it does for the caller, then look in Cartesia's c
 ## Same result, different setup
 
 - **Workflows and agent transfers:** follow [workflows.md](workflows.md).
+- **Procedures:** see [Procedures](#procedures) below.
 - **Per-call overrides:** web calls take `config_overrides` on the WebRTC or WebSocket session. Phone calls have none, so turn the parts that vary into `{{variables}}` filled by a pre-call webhook.
 - **A first message or prompt per language:** follow "A starting language per call" in the cartesia-agents-multilingual skill. Otherwise, write one first message that works for every caller.
 - **Tool behavior settings** (parallel calls, interruption mode, call sounds, error handling): combine lookups the agent always needs together into one endpoint; use `pre_tool_speech` to tell the caller what's happening and `execution_mode: "async"` to keep talking during a slow tool; have the endpoint return errors the agent can explain, and say in the tool description what to do on failure.
@@ -43,6 +44,40 @@ For any setting, work out what it does for the caller, then look in Cartesia's c
 - **The widget:** Cartesia has no client components. The user's server creates a WebRTC or WebSocket session, and the user builds the page around it.
 - **Branches and traffic splits:** each branch becomes a version, and Cartesia's traffic allocations split new calls between versions. They're only in the Cartesia API, with no Playground page or MCP tool, so the user sets them up through the API.
 - **Platform settings** (guardrails, retention, auth, concurrency, hold queue): write the guardrails the agent relied on into `instructions`, and tell the user about the other settings it used.
+
+## Knowledge base
+
+Plan this in the mapping step, before you ask the user how to get the documents. Follow the cartesia-agents-knowledge-base skill for the details.
+
+**Upload through the Playground.** Create one top-level folder for the agent with `create_knowledge_folder`, named by use case like the agent, so the user knows where the files go. Then ask the user to upload the original files into it on the Playground's [knowledge base](https://play.cartesia.ai/knowledge-base) page: files they downloaded from ElevenLabs, or the sources they keep. Then find the documents with `list_knowledge_documents`, move any that landed outside the folder with `update_knowledge_document`, and compare each document's size with its ElevenLabs original.
+
+**Upload through the conversation only for small text.** If the user would rather not upload, and a document is short plain text, you can pass its ElevenLabs text as `content` to `create_knowledge_documents`. Ask first, since the text passes through you and can drop or change words. Then read each document back with `get_knowledge_document` and check it matches the ElevenLabs text exactly, and fix any difference before attaching it. Don't do this for PDFs, Word files, or long documents.
+
+**Decide what goes in the instructions.** ElevenLabs can put a document's full text in the prompt on every call. Cartesia searches the knowledge base and gives the agent only the passages that match what the caller just said. Tell the user which of their documents ElevenLabs was putting in the prompt, and the tradeoff:
+
+- **In `instructions`,** a fact is there on every turn, so the agent can't miss it, but every fact added makes the prompt longer, and a long prompt makes the agent follow its rules less reliably.
+- **In the knowledge base,** the prompt stays short, but the agent sees a fact only when search returns it, so it can miss one the caller asked about in other words.
+
+There's no tested size at which a prompt gets too long, so recommend the safe split: core facts the agent needs on most calls, such as hours, the callback number, and the main policies, go in `instructions`, and everything else goes in the knowledge base. Test both kinds on a call.
+
+## Procedures
+
+An ElevenLabs procedure is a set of steps the agent loads when its trigger comes up in the call. Cartesia has no procedures, so each becomes part of the agent's `instructions`.
+
+**Get the steps.** The export usually has only each procedure's id and trigger. Fetch each procedure's steps through the connector or CLI before planning, since the prompt may depend on them.
+
+**Place them by how the prompt is carried over:**
+
+- **Prompt kept as written:** add each procedure after the prompt as its own section, headed by its trigger, such as "When the caller asks to speak to a banker". Keep its steps word for word.
+- **Prompt rewritten:** each procedure becomes a goal in Objectives that starts with its trigger, as the cartesia-agents-prompting skill describes.
+
+Either way, replace ElevenLabs' references to tools and other procedures, such as `[tool id=...]`, with plain names: the tool's Cartesia name, or the trigger of the procedure it points to.
+
+**Tell the user what stops being guaranteed:**
+
+- **The steps are always in the prompt.** ElevenLabs only gave the agent a procedure's steps once its trigger matched. On Cartesia the agent reads every procedure on every turn, so many long procedures make the prompt long, and the agent can apply a step outside its trigger.
+- **Tools aren't scoped.** A tool a procedure used is available for the whole call. Say in the instructions when each one applies.
+- **Order is an instruction.** If a step must come before another, such as verifying the caller before reading their balance, have the endpoint enforce it too: the balance endpoint refuses without a verified caller. Tell the user, since a prompt can't guarantee it.
 
 ## Not available on Cartesia
 

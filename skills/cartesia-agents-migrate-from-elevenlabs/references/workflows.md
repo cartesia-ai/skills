@@ -29,7 +29,7 @@ A Cartesia agent has one prompt, so an ElevenLabs `workflow` becomes one agent w
 | `update_state` | Values from a tool response become `assignments` on that tool. Values the LLM extracted need nothing within one agent: it remembers them from the conversation. |
 | `phone_number` | A destination in `transfer_to_number`, whose condition is the condition on the edge into the node. All of them go in one `transfer_to_number`, with up to 16 destinations. |
 | `end` | Enable `end_call`, and say in Objectives when the call is done. |
-| Procedure | A goal in Objectives that applies at any point in the call, starting with its trigger, such as "If the caller asks for a person at any point, transfer them." |
+| Procedure | See [Procedures](feature-map.md#procedures) in the feature map. |
 | `standalone_agent` | A transfer to another Cartesia agent. See [Split into several agents](#split-into-several-agents). |
 
 ## Write stages as goals, not a script
@@ -78,7 +78,7 @@ The user builds the endpoint and keeps each stage's prompt there. Test a stage c
 
 ## Test every path
 
-Turn each path from step 1 into a test conversation in the Cartesia Playground: what the caller says to take that branch, and what the agent should do there. Tell the user each path and its result.
+Turn each path from step 1 into a test scenario for a Cartesia Playground call: what the caller says to take that branch, and what the agent should do there. Tell the user each path and its result.
 
 ## Before handing over
 
