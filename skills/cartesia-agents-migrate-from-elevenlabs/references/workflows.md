@@ -40,7 +40,7 @@ Objectives hold goals and preconditions, not numbered steps. Keep an order only 
 
 - **Tool scoping.** Every tool is available for the whole call. Say in Objectives when each one applies. A tool that changes something irreversible, such as a refund or a cancellation, needs its own checks at the endpoint; tell the user, since a prompt can't enforce it.
 - **Per-node voice or model.** One agent has one voice and one model. Use the base agent's, and tell the user which stages used another.
-- **End outcomes.** `end` nodes marked success or failure become an agent metric that scores the same outcome, if the user tracks it.
+- **End outcomes.** `end` nodes marked success or failure become an agent metric that scores the same outcome, if the user tracks it. See the cartesia-agents-metrics skill.
 
 ## Move logic to an endpoint
 
