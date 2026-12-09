@@ -95,6 +95,7 @@ Reload plugins:
 | **cartesia-agents-multilingual** | [`skills/cartesia-agents-multilingual`](./skills/cartesia-agents-multilingual) | Setting up the languages an agent speaks, a voice for each, and how callers switch. |
 | **cartesia-agents-migrate-from-elevenlabs** | [`skills/cartesia-agents-migrate-from-elevenlabs`](./skills/cartesia-agents-migrate-from-elevenlabs) | Moving an ElevenLabs agent to a Managed Agent, with a report of what changed. |
 | **cartesia-agents-metrics** | [`skills/cartesia-agents-metrics`](./skills/cartesia-agents-metrics) | Measuring an agent across many calls with evaluation metrics. |
+| **cartesia-agents-endpoints** | [`skills/cartesia-agents-endpoints`](./skills/cartesia-agents-endpoints) | Building the endpoints behind an agent's webhook tools, and test endpoints it can reach. |
 
 ## Where to look (for LLMs and humans)
 
@@ -129,6 +130,7 @@ skills/
   cartesia-agents-multilingual/   # languages, voices per language, switching
   cartesia-agents-migrate-from-elevenlabs/ # ElevenLabs agents to Managed Agents
   cartesia-agents-metrics/   # evaluation metrics and results
+  cartesia-agents-endpoints/ # endpoints behind webhook tools, and test endpoints
 ```
 
 Each skill folder has a `SKILL.md` (whose YAML **`name`** matches the folder) and optional `references/`.

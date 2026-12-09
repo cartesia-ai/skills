@@ -19,6 +19,7 @@ Related skills:
 - **cartesia-agents-multilingual**: set up the languages an agent speaks and a voice for each.
 - **cartesia-agents-migrate-from-elevenlabs**: move an ElevenLabs agent to a Managed Agent.
 - **cartesia-agents-metrics**: measure how an agent performs across many calls with evaluation metrics.
+- **cartesia-agents-endpoints**: build the endpoints behind webhook tools, and test endpoints the agent can reach.
 
 ## Rules
 

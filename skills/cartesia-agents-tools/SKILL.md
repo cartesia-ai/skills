@@ -18,7 +18,7 @@ Suggest a tool whenever the agent has to read from or write to anything outside 
 - **Change something:** book or move an appointment, create a ticket, update a record, log the outcome of the call.
 - **Make a decision that matters.** The models fast enough for voice are not the strongest reasoners, and their answers vary from call to call. When a decision has real consequences, such as eligibility, pricing, approving a refund, or where to route a caller, suggest to the user that the agent collect the facts and send them to an endpoint where a deterministic rule, a larger model, or a decision service decides, and that the agent relay the result. If the user agrees, the instructions say which facts to gather, when to call the tool, and to follow its answer.
 
-If the user describes the agent deciding something important from the instructions alone, suggest moving that decision behind a tool, and explain why. The user decides whether to, and builds or chooses the endpoint; this skill defines the tool that calls it.
+If the user describes the agent deciding something important from the instructions alone, suggest moving that decision behind a tool, and explain why. The user decides whether to, and builds or chooses the endpoint; this skill defines the tool that calls it. The cartesia-agents-endpoints skill covers building the endpoint.
 
 ## Pick the kind of tool
 
@@ -136,7 +136,7 @@ Echo services are public third-party sites outside the user's control, and anyth
 - Tell whoever makes the test call that what they say may be sent to the echo service, and to give made-up details rather than their own.
 - Attach a mock tool only to a dev agent, never to an agent that takes real calls.
 
-When the real endpoint is ready, create the real tool, attach it to the dev agent, detach the mock, and test again.
+For a mock that answers like the real endpoint, with a case per path, see the cartesia-agents-endpoints skill. When the real endpoint is ready, create the real tool, attach it to the dev agent, detach the mock, and test again.
 
 ## Test a tool
 
