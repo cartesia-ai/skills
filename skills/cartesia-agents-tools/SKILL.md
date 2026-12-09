@@ -1,6 +1,6 @@
 ---
 name: cartesia-agents-tools
-description: Add, change, and debug the tools a Cartesia Managed Agent can call during a call, through the Cartesia MCP server. Use when an agent needs to end or transfer calls, press keys, detect voicemail, look up or change data in another system, hand an important decision to another system (webhook tools), or trigger something in the caller's app (client tools); or when a tool is never called, called at the wrong time, fails, or times out. Build and test the agent itself with the cartesia-agents skill.
+description: Add, change, and debug the tools a Cartesia Managed Agent can call during a call, through the Cartesia MCP server. Use when an agent needs to end or transfer calls, press keys, detect voicemail, look up or change data in another system, hand an important decision to another system (webhook tools), or trigger something in the caller's app (client tools); or when a tool is never called, called at the wrong time, fails, or times out. Build the agent itself with the cartesia-agents skill, and test changes with cartesia-agents-testing.
 compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.ai/mcp, sign in through the Cartesia Playground).
 ---
 
@@ -143,7 +143,7 @@ For a mock that answers like the real endpoint, with a case per path, see the ca
 The MCP cannot call a tool on its own; test it on a call.
 
 1. For a webhook tool, ask the user to check the endpoint works with a direct request first, so a call does not fail on something unrelated to the agent.
-2. Run a test call on the dev agent (see the cartesia-agents skill). Use a browser test for client tools only through the user's app, and a phone call for transfers.
+2. Run a test call on the dev agent (see the cartesia-agents-testing skill). Use a browser test for client tools only through the user's app, and a phone call for transfers.
 3. Ask the caller to try the normal case, a value the tool cannot find, and a request the tool should not be used for.
 4. Read `get_agent_call_logs` for the request and the error, then `get_agent_call` for what the model did with the result.
 

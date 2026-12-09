@@ -1,6 +1,6 @@
 ---
 name: cartesia-agents-migrate-from-elevenlabs
-description: Move an ElevenLabs Conversational AI agent to a Cartesia Managed Agent through the Cartesia MCP server. Use when the user wants to migrate, port, or switch an ElevenLabs agent to Cartesia, pastes an ElevenLabs agent JSON config (with `conversation_config`, `workflow`, or `platform_settings`), or asks what an ElevenLabs agent feature becomes on Cartesia. Build and test the new agent with the cartesia-agents skill.
+description: Move an ElevenLabs Conversational AI agent to a Cartesia Managed Agent through the Cartesia MCP server. Use when the user wants to migrate, port, or switch an ElevenLabs agent to Cartesia, pastes an ElevenLabs agent JSON config (with `conversation_config`, `workflow`, or `platform_settings`), or asks what an ElevenLabs agent feature becomes on Cartesia. Build the new agent with the cartesia-agents skill, and test it with cartesia-agents-testing.
 compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.ai/mcp, sign in through the Cartesia Playground).
 ---
 
@@ -24,7 +24,7 @@ The rules in the cartesia-agents skill apply throughout: look IDs up, confirm be
 4. **Show the user the plan** before creating anything: the agent or agents to build, the voice and model choices, what changes, and what won't carry over. Ask about anything the export can't settle. If the user can't say what the agent is for or how they'd judge a good call, settle that first with the cartesia-agents-intake skill's questions. Also ask:
    - Whether to rewrite the prompt to Cartesia's prompting guidance or keep it as written. Some users want their prompt left alone. Say what a rewrite would change in their prompt, going by the cartesia-agents-prompting skill, and recommend one choice.
    - Whether to continue an earlier migration of this agent, if `list_agents` shows one, or start a new agent. Name new agents by use case, such as `Cedar Ridge support`, not by persona or voice, which can change.
-5. **Build it** with the cartesia-agents skill, which covers creating the agent and testing it. Suggest each part, and ask whether the user is ready before you create it. Load each specialist skill before you plan or build its part:
+5. **Build it** with the cartesia-agents skill, which covers creating the agent, and test it with the cartesia-agents-testing skill. Suggest each part, and ask whether the user is ready before you create it. Load each specialist skill before you plan or build its part:
    - **cartesia-agents-prompting:** only if the user approved a rewrite in [step 4](#steps), rewrite the system prompt as Cartesia `instructions` and the first message as `initial_message`. Otherwise carry both over as written. Either way, save the draft to a local file for the user to review.
    - **cartesia-agents-tools:** recreate system, webhook, and client tools. The user adds credentials in the Cartesia Playground.
    - **cartesia-agents-knowledge-base:** create a folder for the agent and have the user upload the original files to it in the Playground, as [Knowledge base](references/feature-map.md#knowledge-base) in the feature map describes.
