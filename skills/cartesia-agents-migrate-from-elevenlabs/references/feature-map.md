@@ -16,7 +16,7 @@ For any setting, work out what it does for the caller, then look in Cartesia's c
 - **Knowledge base:** see [Knowledge base](#knowledge-base) below.
 - **Pre-call (conversation initiation) webhook:** becomes Cartesia's pre-call webhook.
 - **Post-call webhook:** becomes a Cartesia event webhook. Create it with `create_event_webhook`, which sets a placeholder secret, and have the user set the real secret in the Cartesia Playground. Its payload and signing differ, so the user's receiver needs changes, and it has no evaluation results or audio.
-- **Evaluation criteria, data collection, and call analytics:** become agent metrics that ask the same questions of each call.
+- **Evaluation criteria, data collection, and call analytics:** become agent metrics that ask the same questions of each call. See the cartesia-agents-metrics skill.
 - **Phone numbers:** the user links their Twilio account or SIP trunk (Exotel included) in the Cartesia Playground, then each number is imported with `import_phone_number`. Do this only when going live.
 - **Batch calls** aren't in the agent export. Recreate upcoming ones against the new agent with `create_call_batch`.
 
@@ -39,7 +39,7 @@ For any setting, work out what it does for the caller, then look in Cartesia's c
 - **Tool behavior settings** (parallel calls, interruption mode, call sounds, error handling): combine lookups the agent always needs together into one endpoint; use `pre_tool_speech` to tell the caller what's happening and `execution_mode: "async"` to keep talking during a slow tool; have the endpoint return errors the agent can explain, and say in the tool description what to do on failure.
 - **Backup model wait time:** Cartesia's fallback takes over on its own, with no wait to set.
 - **Maximum call length:** outbound calls and batches take `max_call_duration_minutes`. Inbound calls have no limit to set, and the agent can't tell how long a call has run. Have the instructions wrap up at a set point in the conversation, or for a hard cutoff, add a webhook tool that sends `{{system__conversation_id}}` to the user's endpoint, which reads the call's `start_time` from Cartesia's API and returns the minutes elapsed.
-- **MCP servers and code tools:** Cartesia agents call only webhook, client, and system tools. The user builds a self-hosted endpoint that does the same work, with a webhook tool for each action. Secrets move to that endpoint.
+- **MCP servers and code tools:** Cartesia agents call only webhook, client, and system tools. The user builds a self-hosted endpoint that does the same work, with a webhook tool for each action. Secrets move to that endpoint. See the cartesia-agents-endpoints skill.
 - **Data sent with a transfer** (SIP headers and the like): Cartesia transfers carry no data, so relay it through the user's endpoints as [workflows.md](workflows.md) describes.
 - **The widget:** Cartesia has no client components. The user's server creates a WebRTC or WebSocket session, and the user builds the page around it.
 - **Branches and traffic splits:** each branch becomes a version, and Cartesia's traffic allocations split new calls between versions. They're only in the Cartesia API, with no Playground page or MCP tool, so the user sets them up through the API.

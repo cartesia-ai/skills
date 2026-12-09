@@ -40,11 +40,11 @@ Objectives hold goals and preconditions, not numbered steps. Keep an order only 
 
 - **Tool scoping.** Every tool is available for the whole call. Say in Objectives when each one applies. A tool that changes something irreversible, such as a refund or a cancellation, needs its own checks at the endpoint; tell the user, since a prompt can't enforce it.
 - **Per-node voice or model.** One agent has one voice and one model. Use the base agent's, and tell the user which stages used another.
-- **End outcomes.** `end` nodes marked success or failure become an agent metric that scores the same outcome, if the user tracks it.
+- **End outcomes.** `end` nodes marked success or failure become an agent metric that scores the same outcome, if the user tracks it. See the cartesia-agents-metrics skill.
 
 ## Move logic to an endpoint
 
-Suggest an endpoint when the graph makes a decision the LLM shouldn't make from instructions alone: an `expression` condition, a chain of `tool` nodes, or a branch on eligibility, pricing, or routing. The agent collects the facts, calls one webhook tool, and follows its answer. Capture values the business relies on from that tool's response with `assignments`, not from what the LLM heard. The user builds the endpoint; the cartesia-agents-tools skill defines the tool.
+Suggest an endpoint when the graph makes a decision the LLM shouldn't make from instructions alone: an `expression` condition, a chain of `tool` nodes, or a branch on eligibility, pricing, or routing. The agent collects the facts, calls one webhook tool, and follows its answer. Capture values the business relies on from that tool's response with `assignments`, not from what the LLM heard. The user builds the endpoint, with the cartesia-agents-endpoints skill; the cartesia-agents-tools skill defines the tool.
 
 ## Split into several agents
 
@@ -63,7 +63,7 @@ Everything the receiving agent needs from before the transfer is either relayed 
 2. The receiving agent reads it back: in a pre-call webhook keyed by `{{system__caller_id}}`, or with a lookup tool keyed by something the caller gives, such as an order or account number.
 3. The receiving agent's initial message works whether or not the lookup returned anything. If it returned nothing, the agent asks again.
 
-The user builds both endpoints. A key the caller gives works even if the caller ID changes on the transfer; test a transfer before relying on the caller ID.
+The user builds both endpoints, with the cartesia-agents-endpoints skill. A key the caller gives works even if the caller ID changes on the transfer; test a transfer before relying on the caller ID.
 
 ## Last resort: serve each stage's prompt from an endpoint
 
@@ -74,7 +74,7 @@ Suggest this only after a single flattened prompt and a split into agents have b
 3. Pass the first stage's text in before the call, through a pre-call webhook or the call's dynamic variables, so `{{stage_instructions}}` has a value from the first turn; a reference with no value reaches the model as the literal text `{{stage_instructions}}`. Keep each stage's text short, since a call's variables share a size limit. Set it in `dynamic_variable_placeholders` for Playground tests.
 4. Have the endpoint refuse a move the workflow's edges didn't allow, so the graph's rules still hold.
 
-The user builds the endpoint and keeps each stage's prompt there. Test a stage change on a call before relying on it.
+The user builds the endpoint and keeps each stage's prompt there; see the cartesia-agents-endpoints skill. Test a stage change on a call before relying on it.
 
 ## Test every path
 
