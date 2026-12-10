@@ -1,6 +1,6 @@
 ---
 name: cartesia-agents
-description: Build, test, and improve Cartesia Managed Agents (hosted voice agents) with the Cartesia MCP server. Use when the user wants to create or change a voice agent, phone agent, or receptionist; test a change with a call; find out why a call went wrong; add tools, a knowledge base, event webhooks, or evaluation metrics; put an agent live on a phone number; or move a Line SDK agent to Managed Agents. For TTS, STT, and voices in application code, use cartesia-api instead.
+description: Build, test, and improve Cartesia Managed Agents (hosted voice agents) with the Cartesia MCP server. Use when the user wants to create or change a voice agent, phone agent, or receptionist; test a change with a call; find out why a call went wrong; add tools, a knowledge base, webhooks, or evaluation metrics; put an agent live on a phone number; or move a Line SDK agent to Managed Agents. For TTS, STT, and voices in application code, use cartesia-api instead.
 compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.ai/mcp, sign in through the Cartesia Playground).
 ---
 
@@ -21,6 +21,7 @@ Related skills:
 - **cartesia-agents-migrate-from-elevenlabs**: move an ElevenLabs agent to a Managed Agent.
 - **cartesia-agents-metrics**: measure how an agent performs across many calls with evaluation metrics.
 - **cartesia-agents-endpoints**: build the endpoints behind webhook tools, and test endpoints the agent can reach.
+- **cartesia-agents-webhooks**: set up, build, and debug pre-call and post-call webhooks.
 
 ## Rules
 
@@ -28,7 +29,7 @@ Related skills:
 - **Look IDs up, never recall them.** Models come from `list_agent_models` (not `list_models`, which lists speech models). Voices come from `list_voices`. Tool, knowledge, webhook, and phone number IDs come from their list tools.
 - **Read before you write.** Call `get_agent` before `update_agent`: list and map fields replace the stored value. Use the attach and detach tools to add or remove one item.
 - **Confirm before anything real.** Calls ring real people, numbers cost money, rerouting a number changes who answers live calls, and deletes are permanent. Confirm the exact target with the user in this conversation first.
-- **Secrets stay in the Playground.** Never ask for, accept, or pass API keys, tokens, passwords, or webhook secrets in the conversation. If the user pastes one, don't use it, and suggest they rotate it. Send the user to the [Playground](https://play.cartesia.ai) to link a Twilio account, set an event webhook's secret, or create a webhook tool that needs credentials. Then find what they made with the list tools and attach it.
+- **Secrets stay in the Playground.** Never ask for, accept, or pass API keys, tokens, passwords, or webhook secrets in the conversation. If the user pastes one, don't use it, and suggest they rotate it. Send the user to the [Playground](https://play.cartesia.ai) to link a Twilio account, create a webhook, or create a webhook tool that needs credentials. Then find what they made with the list tools and attach it.
 - **Cartesia numbers call US numbers only.** To test or call outside the US, use a number imported from Twilio or a SIP trunk.
 - **When a tool call fails, show the user the error.** Read calls can be tried again. After a failed or timed-out write, check with a read whether it went through before trying again, and never repeat a call, batch, or number purchase without asking the user.
 - **Describe Cartesia as it is today.** Don't promise upcoming features. A user who wants to know what's coming, or to ask for a feature, can check [Cartesia's docs](https://docs.cartesia.ai) or contact [Cartesia support](https://help.cartesia.ai).
@@ -59,7 +60,8 @@ Once an agent is live (it answers a phone number or runs call batches), make eve
 | Look up or change data in the user's systems during a call | A `webhook` tool (`create_agent_tool`, then `attach_agent_tool`) |
 | Do something in the caller's app, such as show a screen | A `client` tool. Only works when the call runs through the user's app over WebSocket |
 | Answer from documents: FAQs, policies, product details | A knowledge folder or documents, then attach them |
-| Tell the user's system when calls start or end | An event webhook in `config.event_webhook_id`. The agent cannot call it |
+| Tell the user's system about each finished call | A post-call webhook in `config.event_webhook_id`. The agent cannot call it. See the cartesia-agents-webhooks skill |
+| Fill in per-caller values before a phone call starts | A pre-call webhook in `config.initiation_webhook_id`. See the cartesia-agents-webhooks skill |
 
 Webhook and client tools have no default [execution settings](https://docs.cartesia.ai/agents/tools.md#execution-settings), so decide them with the user. If a tool needs credentials, the user adds them in the Playground (see [Rules](#rules)). Then say in the instructions when to call each tool and what to do with its result. For defining, testing, and debugging tools, see the cartesia-agents-tools skill.
 

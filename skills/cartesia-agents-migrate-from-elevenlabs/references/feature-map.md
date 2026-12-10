@@ -14,8 +14,8 @@ For any setting, work out what it does for the caller, then look in Cartesia's c
 - **System tools:** end call, skip turn, voicemail detection, keypad tones (Cartesia's `send_dtmf`), and transfer to number.
 - **Webhook and client tools,** with their parameters, headers, and response assignments. See the cartesia-agents-tools skill.
 - **Knowledge base:** see [Knowledge base](#knowledge-base) below.
-- **Pre-call (conversation initiation) webhook:** becomes Cartesia's pre-call webhook.
-- **Post-call webhook:** becomes a Cartesia event webhook. Create it with `create_event_webhook`, which sets a placeholder secret, and have the user set the real secret in the Cartesia Playground. Its payload and signing differ, so the user's receiver needs changes, and it has no evaluation results or audio.
+- **Pre-call (conversation initiation) webhook:** becomes Cartesia's pre-call webhook. The user creates it in the Cartesia Playground, then attach it with `config.initiation_webhook_id`. The receiver changes to Cartesia's request and response. See the cartesia-agents-webhooks skill.
+- **Post-call webhook:** becomes a Cartesia post-call webhook. The user creates it in the Cartesia Playground, then attach it with `config.event_webhook_id`. Its payload and signing differ, so the user's receiver needs changes, and it has no evaluation results or audio. See the cartesia-agents-webhooks skill.
 - **Evaluation criteria, data collection, and call analytics:** become agent metrics that ask the same questions of each call. See the cartesia-agents-metrics skill.
 - **Phone numbers:** the user links their Twilio account or SIP trunk (Exotel included) in the Cartesia Playground, then each number is imported with `import_phone_number`. Do this only when going live.
 - **Batch calls** aren't in the agent export. Recreate upcoming ones against the new agent with `create_call_batch`.

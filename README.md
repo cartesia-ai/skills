@@ -97,6 +97,7 @@ Reload plugins:
 | **cartesia-agents-migrate-from-elevenlabs** | [`skills/cartesia-agents-migrate-from-elevenlabs`](./skills/cartesia-agents-migrate-from-elevenlabs) | Moving an ElevenLabs agent to a Managed Agent, with a report of what changed. |
 | **cartesia-agents-metrics** | [`skills/cartesia-agents-metrics`](./skills/cartesia-agents-metrics) | Measuring an agent across many calls with evaluation metrics. |
 | **cartesia-agents-endpoints** | [`skills/cartesia-agents-endpoints`](./skills/cartesia-agents-endpoints) | Building the endpoints behind an agent's webhook tools, and test endpoints it can reach. |
+| **cartesia-agents-webhooks** | [`skills/cartesia-agents-webhooks`](./skills/cartesia-agents-webhooks) | Setting up, building, and debugging an agent's pre-call and post-call webhooks. |
 
 ## Where to look (for LLMs and humans)
 
@@ -133,6 +134,7 @@ skills/
   cartesia-agents-migrate-from-elevenlabs/ # ElevenLabs agents to Managed Agents
   cartesia-agents-metrics/   # evaluation metrics and results
   cartesia-agents-endpoints/ # endpoints behind webhook tools, and test endpoints
+  cartesia-agents-webhooks/  # pre-call and post-call webhooks
 ```
 
 Each skill folder has a `SKILL.md` (whose YAML **`name`** matches the folder) and optional `references/`.
