@@ -89,7 +89,7 @@ A failed pre-call request also sends `call_ended` with `status: "failed"` to the
 
 - **Change the URL or name, or pause delivery:** `update_event_webhook`. A disabled webhook receives nothing, and events aren't queued. A disabled pre-call webhook is skipped, so calls start without its values.
 - **Rotate the secret:** the user creates a new webhook in the Playground and adds its secret to the server alongside the old one. Attach the new webhook in place of the old one on each agent, then delete the old webhook once no calls use it.
-- **Delete:** `delete_event_webhook` is refused while any agent in its `agents` field uses it. Detach it from those agents first. An agent with `older_version_in_use` has an older version that still takes calls; that version must stop taking calls before the webhook can be deleted.
+- **Delete:** `delete_event_webhook` is refused while any agent in its `agents` field uses it. Detach it from those agents first. An agent with `older_version_in_use` has an older version that still takes calls; that version must stop taking calls before the webhook can be deleted. If a traffic allocation still sends calls to it, change or clear the allocation (see the cartesia-agents-testing skill's "A/B test versions").
 
 ## Legacy webhooks
 

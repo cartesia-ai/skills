@@ -14,7 +14,7 @@ The rules in the cartesia-agents skill apply here too: look IDs up, read before 
 
 A new agent that answers no phone number and runs no batches is its own dev agent. Once an agent is live (`list_phone_numbers` with its `agent_id` shows a number, or `list_call_batches` shows a batch), make every change on a separate dev agent:
 
-1. Read the live agent with `get_agent` and create a copy with `create_agent`, named `<name> (dev)`. If it has `config.event_webhook_id`, ask the user whether test calls should send events to the same endpoint; if not, leave it out.
+1. Read the live agent with `get_agent` and create a copy with `create_agent`, named `<name> (dev)`. If it has `config.event_webhook_id` or `config.initiation_webhook_id`, ask the user whether test calls should use the same endpoints; if not, leave them out.
 2. Tools and knowledge are shared between agents, and editing one changes every agent using it without a new version. Before changing a tool or document, create a new one and attach it to the dev agent only. A copied tool has no credentials, since the MCP can't read or send them; ask the user to add them to the new tool in the Playground before testing.
 3. Run the development loop on the dev agent. To promote, see [Promote](#promote).
 
@@ -24,7 +24,7 @@ Repeat until the user is happy:
 
 1. **Change one thing.** Make one change on the dev agent and set `version_description` to what changed and why. One change per version makes results comparable and rollback simple.
 
-   Only changes to the agent itself (`create_agent`, `update_agent`, and the attach and detach tools) create versions. Edits to a tool, a knowledge document or folder, or an event webhook take effect for every agent that uses it, with no version to roll back to. Before editing one, check which agents use it (`get_agent_tool` with `expand`, `get_knowledge_folder`), and prefer creating a new one and attaching it to the dev agent.
+   Only changes to the agent itself (`create_agent`, `update_agent`, and the attach and detach tools) create versions. Edits to a tool, a knowledge document or folder, or a webhook take effect for every agent that uses it, with no version to roll back to. Before editing one, check which agents use it (`get_agent_tool` with `expand`, `get_knowledge_folder`, `get_event_webhook`), and prefer creating a new one and attaching it to the dev agent.
 2. **Test it.** The agent must be tested by a person. Ask the user whether they'd rather talk to it in the browser or take a call on their phone. For the browser, send them the `playground_url`. For a phone call, ask for their phone number in plain words, convert it to the `+` and country code format yourself (`+14155551234`), and read it back to confirm. Find a number to call from with `list_phone_numbers` (or get one, see the cartesia-agents skill's "Go live"), then call `create_agent_calls` with the dev agent and a short `max_call_duration_minutes`.
 
    Suggest what to try: the normal path, and the case the change was meant to fix. Before a larger change, also try a caller who goes off topic, interrupts, gives wrong details, or asks for a human. If success checks were agreed at intake, test against them.
