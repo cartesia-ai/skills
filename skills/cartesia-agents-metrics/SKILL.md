@@ -1,6 +1,6 @@
 ---
 name: cartesia-agents-metrics
-description: Measure how a Cartesia Managed Agent performs across many calls with evaluation metrics, through the Cartesia MCP server. Use when the user wants to know how often an agent does something right (books the appointment, confirms details, transfers when it should), turn success criteria into scores, compare an agent before and after a change, or read and export metric results. Build and test the agent itself with the cartesia-agents skill.
+description: Measure how a Cartesia Managed Agent performs across many calls with evaluation metrics, through the Cartesia MCP server. Use when the user wants to know how often an agent does something right (books the appointment, confirms details, transfers when it should), turn success criteria into scores, compare an agent before and after a change, or read and export metric results. Build the agent itself with the cartesia-agents skill, and test changes with cartesia-agents-testing.
 compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.ai/mcp, sign in through the Cartesia Playground).
 ---
 
@@ -70,7 +70,7 @@ LLM judges vary from call to call, so test an extraction metric like any other (
 
 Before relying on a metric, check that it agrees with you on calls you've read.
 
-1. Collect a handful of finished calls with clear answers, including at least one that should fail and one it shouldn't apply to. Run test calls on the dev agent if there aren't enough (see the cartesia-agents skill).
+1. Collect a handful of finished calls with clear answers, including at least one that should fail and one it shouldn't apply to. Run test calls on the dev agent if there aren't enough (see the cartesia-agents-testing skill).
 2. Score them. Either:
    - ask the user to open **Metrics** in the [Playground](https://play.cartesia.ai), paste the prompt, and test it on the agent's latest five calls or on call IDs you give them. The preview doesn't save the metric, so it is the quickest way to try a prompt.
    - or create the metric with `create_agent_metric`, attach it to the dev agent with `attach_agent_metric`, run new test calls, and read the results.
@@ -93,7 +93,7 @@ To see whether a change helped, compare results from calls before and after it, 
 
 `list_agent_calls` returns each call's `agent_version_id`. Group results by version through their `callId`. Use the same metric on both sides: a new metric version only scores calls after it was attached.
 
-To split live traffic between two versions at once, Cartesia has [A/B testing](https://docs.cartesia.ai/line/evaluations/ab-testing.md). The MCP doesn't set traffic allocation; the user sets it through the API.
+To split live calls between two versions at once instead of comparing before and after, see "A/B test versions" in the cartesia-agents-testing skill.
 
 ## Remove a metric
 

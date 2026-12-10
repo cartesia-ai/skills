@@ -1,6 +1,6 @@
 ---
 name: cartesia-agents-multilingual
-description: Set up a Cartesia Managed Agent to speak more than one language, through the Cartesia MCP server. Use when the user wants an agent that speaks another language, lets callers switch languages, serves callers in several languages, or sounds native in a language or accent; or when an agent answers in the wrong language, with the wrong accent, or reads numbers and dates wrongly in a language. Build and test the agent itself with the cartesia-agents skill.
+description: Set up a Cartesia Managed Agent to speak more than one language, through the Cartesia MCP server. Use when the user wants an agent that speaks another language, lets callers switch languages, serves callers in several languages, or sounds native in a language or accent; or when an agent answers in the wrong language, with the wrong accent, or reads numbers and dates wrongly in a language. Build the agent itself with the cartesia-agents skill, and test changes with cartesia-agents-testing.
 compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.ai/mcp, sign in through the Cartesia Playground).
 ---
 
@@ -54,7 +54,7 @@ Write the change with `update_agent` on the dev agent, with a `version_descripti
 
 ## Test each language
 
-Run test calls on the dev agent (see the cartesia-agents skill) covering:
+Run test calls on the dev agent (see the cartesia-agents-testing skill) covering:
 
 - asking to switch at the start of a call, partway through, and back again
 - a caller who simply starts speaking another configured language without asking

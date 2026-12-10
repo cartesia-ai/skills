@@ -1,6 +1,6 @@
 ---
 name: cartesia-agents-prompting
-description: Write or revise the instructions (system prompt) and introduction of a Cartesia voice agent. Use when drafting `config.instructions` for a new Managed Agent, or when an agent says the wrong thing, ignores a rule, rambles, sounds robotic, or handles a kind of call badly and the user wants the prompt fixed. Apply the change and test it with the cartesia-agents skill.
+description: Write or revise the instructions (system prompt) and introduction of a Cartesia voice agent. Use when drafting `config.instructions` for a new Managed Agent, or when an agent says the wrong thing, ignores a rule, rambles, sounds robotic, or handles a kind of call badly and the user wants the prompt fixed. Apply and test the change with the cartesia-agents-testing skill.
 ---
 
 # Writing voice agent instructions

@@ -1,6 +1,6 @@
 ---
 name: cartesia-agents-knowledge-base
-description: Create, organize, edit, and test the knowledge base a Cartesia Managed Agent searches during calls, through the Cartesia MCP server. Use when an agent needs to answer from FAQs, policies, product details, or other documents; when the user wants to add, update, move, or remove knowledge documents or folders; or when an agent gives wrong or outdated answers, or can't find something it should know. Build and test the agent itself with the cartesia-agents skill.
+description: Create, organize, edit, and test the knowledge base a Cartesia Managed Agent searches during calls, through the Cartesia MCP server. Use when an agent needs to answer from FAQs, policies, product details, or other documents; when the user wants to add, update, move, or remove knowledge documents or folders; or when an agent gives wrong or outdated answers, or can't find something it should know. Build the agent itself with the cartesia-agents skill, and test changes with cartesia-agents-testing.
 compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.ai/mcp, sign in through the Cartesia Playground).
 ---
 
@@ -65,7 +65,7 @@ To reorganize, move a document with `update_knowledge_document` and `folder_id`,
 
 ## Change a live agent's knowledge
 
-When a live agent searches the document (see the cartesia-agents skill for what counts as live):
+When a live agent searches the document (see the cartesia-agents-testing skill for what counts as live):
 
 1. Create a new document with the change, rather than editing the one in use. Put it in a separate folder if the change touches several documents.
 2. On the dev agent, detach the old document or folder and attach the new one.
@@ -80,7 +80,7 @@ When a live agent searches the document (see the cartesia-agents skill for what 
 
 ## Test it
 
-Run a test call on the dev agent (see the cartesia-agents skill) and ask the caller to:
+Run a test call on the dev agent (see the cartesia-agents-testing skill) and ask the caller to:
 
 - ask a question each changed document answers, worded the way a caller would, not copied from the document
 - ask about something close to it that the knowledge base does not cover, to check the agent says it doesn't know rather than guessing

@@ -42,7 +42,7 @@ For any setting, work out what it does for the caller, then look in Cartesia's c
 - **MCP servers and code tools:** Cartesia agents call only webhook, client, and system tools. The user builds a self-hosted endpoint that does the same work, with a webhook tool for each action. Secrets move to that endpoint. See the cartesia-agents-endpoints skill.
 - **Data sent with a transfer** (SIP headers and the like): Cartesia transfers carry no data, so relay it through the user's endpoints as [workflows.md](workflows.md) describes.
 - **The widget:** Cartesia has no client components. The user's server creates a WebRTC or WebSocket session, and the user builds the page around it.
-- **Branches and traffic splits:** each branch becomes a version, and Cartesia's traffic allocations split new calls between versions. They're only in the Cartesia API, with no Playground page or MCP tool, so the user sets them up through the API.
+- **Branches and traffic splits:** each branch becomes a version, and Cartesia's traffic allocations split new calls between versions. There's no Playground page for them; set them up with the traffic allocation tools, as "A/B test versions" in the cartesia-agents-testing skill describes.
 - **Platform settings** (guardrails, retention, auth, concurrency, hold queue): write the guardrails the agent relied on into `instructions`, and tell the user about the other settings it used.
 
 ## Knowledge base
