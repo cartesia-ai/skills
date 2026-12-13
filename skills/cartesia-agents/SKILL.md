@@ -1,12 +1,12 @@
 ---
 name: cartesia-agents
-description: Build, test, and improve Cartesia Managed Agents (hosted voice agents) with the Cartesia MCP server. Use when the user wants to create or change a voice agent, phone agent, or receptionist; test a change with a call; find out why a call went wrong; add tools, a knowledge base, webhooks, or evaluation metrics; put an agent live on a phone number; or move a Line SDK agent to Managed Agents. For TTS, STT, and voices in application code, use cartesia-api instead.
-compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.ai/mcp, sign in through the Cartesia Playground).
+description: Build, test, and improve Cartesia Managed Agents (hosted voice agents). Guide users through a first call in the Playground or use the Cartesia MCP server. Use when the user wants to create or change a voice agent, phone agent, or receptionist; test a change with a call; find out why a call went wrong; add tools, a knowledge base, webhooks, or evaluation metrics; put an agent live on a phone number; or move a Line SDK agent to Managed Agents. For TTS, STT, and voices in application code, use cartesia-api instead.
+compatibility: A browser and Cartesia account are enough for Playground Preview. To manage agents from a coding assistant, connect https://mcp.cartesia.ai/mcp and sign in through the Cartesia Playground.
 ---
 
 # Cartesia Managed Agents
 
-Managed Agents are voice agents that Cartesia hosts and runs for web, phone, and WebSocket calls. This skill covers building one with the Cartesia MCP tools and putting it live. The cartesia-agents-testing skill covers testing and shipping each change. Each tool's description explains its arguments; this skill says which tools to use, in what order, and what to check.
+Managed Agents are voice agents that Cartesia hosts and runs for web, phone, and WebSocket calls. Start in the Playground or use the Cartesia MCP tools to create an agent from a coding assistant. The cartesia-agents-testing skill covers testing and shipping each change. Each tool's description explains its arguments; this skill says which tools to use, in what order, and what to check.
 
 ## First call
 
