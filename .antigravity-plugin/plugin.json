@@ -3,7 +3,7 @@
   "name": "cartesia",
   "displayName": "Cartesia",
   "version": "1.0.1",
-  "description": "Voice AI for agents: Sonic TTS, Ink STT, voice cloning, and Managed Agents through the hosted Cartesia MCP, plus skills for the Cartesia APIs.",
+  "description": "Build and test phone and web voice agents with Cartesia Managed Agents. Use Sonic for text to speech and Ink for transcription.",
   "author": {
     "name": "Cartesia",
     "email": "support@cartesia.ai",
@@ -12,11 +12,11 @@
   "homepage": "https://docs.cartesia.ai/tools/ai/agent-skills",
   "repository": "https://github.com/cartesia-ai/skills",
   "license": "MIT",
-  "keywords": ["cartesia", "tts", "stt", "sonic", "ink", "voice", "speech", "mcp", "agents"],
+  "keywords": ["cartesia", "tts", "stt", "sonic", "ink", "voice", "speech", "mcp", "agents", "voice-agent", "telephony"],
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "List English female Cartesia voices suitable for a podcast intro.",
     "Generate a short TTS sample with a Cartesia voice and return a download URL.",
-    "Create a Managed Agent that greets callers and share the playground URL."
+    "Create a bike shop agent. Hours Mon-Sat 9am-5pm. No bookings. Send a browser test link."
   ]
 }

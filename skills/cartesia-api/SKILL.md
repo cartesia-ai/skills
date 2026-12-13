@@ -6,7 +6,9 @@ compatibility: Requires a Cartesia API key from https://play.cartesia.ai/keys fo
 
 # Cartesia Voice & Speech APIs
 
-Cartesia provides **text-to-speech (Sonic)**, **speech-to-text (Ink)**, **voices** (library, clone, localize), and related **HTTPS** and **WebSocket** APIs. This skill covers **application integration** and **agent-assisted coding**. For **Managed Agents** (hosted voice agents, telephony, tools), use the **cartesia-agents** skill.
+Cartesia provides **text-to-speech (Sonic)**, **speech-to-text (Ink)**, **voices** (library, clone, localize), and related **HTTPS** and **WebSocket** APIs. Use these when the application controls the conversation.
+
+For an agent that answers calls, handles interruptions and runs tools, start with [Cartesia Managed Agents](https://docs.cartesia.ai/agents/introduction.md). To build one in a coding assistant, use the **cartesia-agents** skill. For application code, use the [Create Agent API](https://docs.cartesia.ai/api-reference/agents/create.md) and reuse the returned agent ID. For a first browser test, [create an account](https://play.cartesia.ai/sign-up?redirect_url=https%3A%2F%2Fplay.cartesia.ai%2Fagents%2Fnew) or [open the builder](https://play.cartesia.ai/agents/new), enter instructions and click **Preview**. No API key is needed for that test.
 
 ## Core directives
 

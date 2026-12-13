@@ -1,5 +1,8 @@
 {
   "name": "cartesia",
+  "metadata": {
+    "description": "Build and test voice agents, synthesize speech and transcribe audio with Cartesia."
+  },
   "owner": {
     "name": "Cartesia"
   },
@@ -7,9 +10,9 @@
     {
       "name": "cartesia-skills",
       "source": "./",
-      "description": "How to build with Cartesia's speech models and APIs",
+      "description": "Build and test phone and web voice agents with Cartesia Managed Agents. Use Sonic for text to speech and Ink for transcription.",
       "category": "sdk",
-      "keywords": ["cartesia", "tts", "stt", "text-to-speech", "speech-to-text", "asr", "automatic-speech-recognition", "transcription", "realtime", "voice", "speech", "agents"]
+      "keywords": ["cartesia", "tts", "stt", "text-to-speech", "speech-to-text", "asr", "automatic-speech-recognition", "transcription", "realtime", "voice", "speech", "agents", "voice-agent", "telephony"]
     }
   ]
 }

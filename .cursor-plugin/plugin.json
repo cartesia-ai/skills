@@ -2,7 +2,7 @@
   "name": "cartesia",
   "displayName": "Cartesia",
   "version": "1.0.0",
-  "description": "Voice AI for agents: Sonic TTS, Ink STT, voice cloning, and Managed Agents. Hosted Cartesia MCP plus skills that keep API versions current.",
+  "description": "Build and test phone and web voice agents with Cartesia Managed Agents. Use Sonic for text to speech and Ink for transcription.",
   "author": {
     "name": "Cartesia",
     "email": "support@cartesia.ai",
@@ -20,9 +20,11 @@
     "voice",
     "speech",
     "mcp",
-    "agents"
+    "agents",
+    "voice-agent",
+    "telephony"
   ],
   "logo": "assets/logo.svg",
   "primaryColor": "#309D4B",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./mcp_config.json"
 }

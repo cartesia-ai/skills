@@ -1,13 +1,14 @@
 {
   "name": "cartesia-skills",
   "displayName": "Cartesia Skills",
-  "description": "Agent Skills for building with Cartesia: speech + transcription APIs (Sonic + Ink).",
+  "description": "Build and test phone and web voice agents with Cartesia Managed Agents. Use Sonic for text to speech and Ink for transcription.",
   "author": {
     "name": "Cartesia",
     "url": "https://cartesia.ai"
   },
   "homepage": "https://docs.cartesia.ai/tools/ai/agent-skills",
   "repository": "https://github.com/cartesia-ai/skills",
+  "privacyPolicyUrl": "https://www.cartesia.ai/legal/privacy",
   "license": "MIT",
-  "keywords": ["cartesia", "tts", "stt", "text-to-speech", "speech-to-text", "asr", "automatic-speech-recognition", "transcription", "realtime", "voice", "speech", "agents"]
+  "keywords": ["cartesia", "tts", "stt", "text-to-speech", "speech-to-text", "asr", "automatic-speech-recognition", "transcription", "realtime", "voice", "speech", "agents", "voice-agent", "telephony"]
 }
