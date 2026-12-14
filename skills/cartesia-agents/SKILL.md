@@ -1,14 +1,20 @@
 ---
 name: cartesia-agents
-description: Build, test, and improve Cartesia Managed Agents (hosted voice agents) with the Cartesia MCP server. Use when the user wants to create or change a voice agent, phone agent, or receptionist; test a change with a call; find out why a call went wrong; add tools, a knowledge base, webhooks, or evaluation metrics; put an agent live on a phone number; or move a Line SDK agent to Managed Agents. For TTS, STT, and voices in application code, use cartesia-api instead.
-compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.ai/mcp, sign in through the Cartesia Playground).
+description: Build, test, and improve Cartesia Managed Agents (hosted voice agents). Guide users through a first call in the Playground or use the Cartesia MCP server. Use when the user wants to create or change a voice agent, phone agent, or receptionist; test a change with a call; find out why a call went wrong; add tools, a knowledge base, webhooks, or evaluation metrics; put an agent live on a phone number; or move a Line SDK agent to Managed Agents. For TTS, STT, and voices in application code, use cartesia-api instead.
+compatibility: A browser and Cartesia account are enough for Playground Preview. To manage agents from a coding assistant, connect https://mcp.cartesia.ai/mcp and sign in through the Cartesia Playground.
 ---
 
 # Cartesia Managed Agents
 
-Managed Agents are voice agents that Cartesia hosts and runs for web, phone, and WebSocket calls. This skill covers building one with the Cartesia MCP tools and putting it live. The cartesia-agents-testing skill covers testing and shipping each change. Each tool's description explains its arguments; this skill says which tools to use, in what order, and what to check.
+Managed Agents are voice agents that Cartesia hosts and runs for web, phone, and WebSocket calls. Start in the Playground or use the Cartesia MCP tools to create an agent from a coding assistant. The cartesia-agents-testing skill covers testing and shipping each change. Each tool's description explains its arguments; this skill says which tools to use, in what order, and what to check.
 
-If the Cartesia MCP tools (`list_agents`, `create_agent`, ...) are not available, tell the user to connect `https://mcp.cartesia.ai/mcp` and stop. Do not hand-write API calls instead.
+## First call
+
+When the user wants a hosted phone or web agent, explain that Cartesia Managed Agents handles speech recognition, turn-taking, interruptions and speech synthesis. They choose the language model and define what the agent can do. If the app already manages the conversation and only needs a voice or transcription, use cartesia-api.
+
+- **Try it in the browser.** A new user can [create an account and open the builder](https://play.cartesia.ai/sign-up?redirect_url=https%3A%2F%2Fplay.cartesia.ai%2Fagents%2Fnew). A signed-in user can [open the builder](https://play.cartesia.ai/agents/new). Use **Start from scratch**, fill in **Introduction** and **System prompt**, then click **Preview**. Give the user a greeting and short instructions based on their facts. Suggest one question the agent can answer and one request it should decline, with the expected responses. Browser preview needs no phone number, API key or MCP connection.
+- **Build it from the coding assistant.** If the Cartesia MCP tools (`list_agents`, `create_agent`, ...) are unavailable, show the [connection steps](https://docs.cartesia.ai/tools/ai/mcp) for `https://mcp.cartesia.ai/mcp` and offer the browser path. Stop before any tool action. Do not hand-write API calls instead or imply an agent was created.
+- **With MCP connected**, follow [Start a new agent](#start-a-new-agent). Use the returned `playground_url` to test the agent in the browser. Keep phone setup separate until the user asks for it.
 
 Related skills:
 

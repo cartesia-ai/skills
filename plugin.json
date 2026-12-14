@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cartesia",
   "version": "1.0.1",
-  "description": "Voice AI for agents: Sonic TTS, Ink STT, voice cloning, and Managed Agents. Hosted Cartesia MCP plus skills that keep API versions current.",
+  "description": "Build and test phone and web voice agents with Cartesia Managed Agents. Use Sonic for text to speech and Ink for transcription.",
   "author": {
     "name": "Cartesia",
     "email": "support@cartesia.ai",
@@ -20,15 +20,17 @@
     "voice",
     "speech",
     "mcp",
-    "agents"
+    "agents",
+    "voice-agent",
+    "telephony"
   ],
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/cartesia-api/SKILL.md",
       "interface": {
         "displayName": "Cartesia",
-        "shortDescription": "Speech, voices, and agents",
-        "longDescription": "Connect Cartesia's hosted MCP to ChatGPT and Codex. Generate speech with Sonic, transcribe with Ink, browse and clone voices, manage pronunciation dictionaries, and create or debug Managed Agents (CRUD, calls, knowledge, tools) after Cartesia OAuth. No API key paste required.",
+        "shortDescription": "Voice agents and speech APIs",
+        "longDescription": "Build a phone agent with Cartesia Managed Agents in ChatGPT or Codex. Try a call in your browser, inspect the transcript and connect tools. You can also generate speech with Sonic, transcribe with Ink, browse and clone voices, and manage pronunciation dictionaries. Sign in through Cartesia to connect.",
         "developerName": "Cartesia",
         "category": "Developer Tools",
         "capabilities": [
@@ -44,7 +46,7 @@
         "defaultPrompt": [
           "List English female Cartesia voices suitable for a podcast intro.",
           "Generate a short TTS sample with a Cartesia voice and return a download URL.",
-          "Create a Managed Agent that greets callers and share the playground URL."
+          "Create a bike shop agent. Hours Mon-Sat 9am-5pm. No bookings. Send a browser test link."
         ],
         "brandColor": "#309D4B",
         "brandColorDark": "#ABD49E",

@@ -6,9 +6,25 @@
 
 [![Install via skills.sh](https://img.shields.io/badge/skills.sh-install-green)](https://skills.sh/cartesia-ai/skills)
 
-**Agent Skills** help coding agents ship Cartesia integrations the way we document them: **auth**, **`Cartesia-Version`**, and when to call speech APIs vs Managed Agents. Each skill is a versioned `SKILL.md` (plus optional `references/`). Contracts live on [docs.cartesia.ai](https://docs.cartesia.ai); use the [Python](https://github.com/cartesia-ai/cartesia-python) and [JS/TS](https://github.com/cartesia-ai/cartesia-js) SDKs in app code and optional [MCP](https://docs.cartesia.ai/tools/ai/mcp.md) in the IDE if you want it.
+Use **[Cartesia Managed Agents](https://docs.cartesia.ai/agents/introduction)** to build a voice agent that answers phone or web calls. Cartesia runs the conversation, including speech recognition, turn-taking, interruptions and speech synthesis. You define the instructions, choose a language model and connect tools.
 
-This repository follows the [Agent Skills](https://agentskills.io/home) convention. It is a [Claude Code plugin marketplace](https://code.claude.com/docs/en/plugin-marketplaces) and a Cursor plugin (`name: cartesia`). Product skills live under **`skills/cartesia-api/`** (HTTP/WebSocket + client libraries).
+If your app already runs the conversation and needs speech recognition or a voice, use [cartesia-api](./skills/cartesia-api) with [Ink or Sonic](https://docs.cartesia.ai). The [Python](https://github.com/cartesia-ai/cartesia-python) and [JavaScript](https://github.com/cartesia-ai/cartesia-js) SDKs also support creating a [hosted agent](https://docs.cartesia.ai/api-reference/agents/create).
+
+## Try a phone agent in your browser
+
+[Create an account and open the agent builder](https://play.cartesia.ai/sign-up?redirect_url=https%3A%2F%2Fplay.cartesia.ai%2Fagents%2Fnew) or [open the builder](https://play.cartesia.ai/agents/new) if you're signed in. Choose **Start from scratch**. Use this example for a fictional bike shop.
+
+**Introduction**
+
+> Hi, I'm the bike shop's AI assistant. How can I help?
+
+**System prompt**
+
+> We're open Monday through Saturday from 9 a.m. to 5 p.m. We're closed on Sundays. Answer questions about hours. For repairs, ask the caller to speak to a mechanic during opening hours. Never book a repair.
+
+Click **Preview** and ask "When do you close on Saturday?" Expect 5 p.m. Then say "Book me a repair at four." The agent should refer you to a mechanic. If it promises a booking, revise the instructions and try again.
+
+For a phone test, [publish the agent](https://docs.cartesia.ai/agents/introduction), assign a [dedicated test number](https://docs.cartesia.ai/line/integrations/telephony/phone-numbers) and call it. Check the [transcript](https://docs.cartesia.ai/agents/transcripts-and-recordings) for both answers. Assigning a number routes calls to the agent immediately.
 
 ## Install
 
@@ -18,7 +34,11 @@ This repository follows the [Agent Skills](https://agentskills.io/home) conventi
 npx skills add cartesia-ai/skills
 ```
 
-Select **cartesia-api** when prompted.
+Select **cartesia-agents** and **cartesia-agents-testing** to build and test a hosted agent. Select **cartesia-api** for the speech APIs. If your client only installs skills, [connect the Cartesia MCP server](https://docs.cartesia.ai/tools/ai/mcp) separately and sign in.
+
+To try the same task in your coding assistant, ask it to do the following.
+
+> Create a Cartesia Managed Agent for a bike shop open Monday through Saturday, 9 a.m. to 5 p.m. It answers hours questions and refers repairs to a mechanic. It cannot take bookings. Give me the Playground link and two things to test in my browser. Leave phone numbers unassigned.
 
 ### Claude Code (plugin)
 
@@ -118,8 +138,8 @@ Reload plugins:
 .claude-plugin/
   marketplace.json           # Claude Code marketplace ("cartesia")
   plugin.json                # cartesia-skills plugin
-.mcp.json                    # hosted MCP (https://mcp.cartesia.ai/mcp)
-mcp_config.json              # hosted MCP for Antigravity
+.mcp.json                    # Claude Code HTTP server (https://mcp.cartesia.ai/mcp)
+mcp_config.json              # hosted MCP for Cursor and Antigravity
 plugin.json                  # Agent Plugins manifest
 rules/cartesia.mdc
 skills/
