@@ -62,7 +62,7 @@ Once an agent is live (it answers a phone number or runs call batches), make eve
 
 | The agent needs to | Use |
 |---|---|
-| End the call, transfer, press keys, detect voicemail, or stay silent for a turn | A system tool in `config.system_tools` |
+| End the call, transfer, press keys, detect voicemail, read a disclosure word for word, or stay silent for a turn | A system tool in `config.system_tools` |
 | Look up or change data in the user's systems during a call | A `webhook` tool (`create_agent_tool`, then `attach_agent_tool`) |
 | Do something in the caller's app, such as show a screen | A `client` tool. Only works when the call runs through the user's app over WebSocket |
 | Answer from documents: FAQs, policies, product details | A knowledge folder or documents, then attach them |

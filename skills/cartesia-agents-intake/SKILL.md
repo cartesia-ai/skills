@@ -52,7 +52,7 @@ What decides it is how clear the user is on the agent's goals, not whether an ag
 - Language and accent, and whether callers may switch language.
 
 **Constraints**
-- Legal or compliance needs: recording notices, disclaimers, identity checks, data the agent must not repeat back.
+- Legal or compliance needs: recording notices, disclaimers, identity checks, data the agent must not repeat back. Wording that must be read exactly goes in the `say_verbatim` system tool, not the instructions.
 - Call volume and hours, if the user knows them.
 
 **Success**
