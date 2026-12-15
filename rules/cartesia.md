@@ -1,9 +1,8 @@
 ---
 description: When building with Cartesia TTS, STT, voices, SDKs, or Managed Agents, fetch current docs instead of using training data.
 alwaysApply: false
-globs:
-  - "**/*cartesia*"
-  - "**/cartesia.toml"
+trigger: glob
+globs: "**/*cartesia*, **/cartesia.toml"
 ---
 
 # Cartesia

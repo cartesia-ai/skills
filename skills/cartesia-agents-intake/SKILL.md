@@ -18,7 +18,7 @@ What decides it is how clear the user is on the agent's goals, not whether an ag
 ## How to run it
 
 - Ask two or three questions at a time, not a form. Start with purpose and callers; the rest often follows.
-- Propose answers instead of asking open questions when you can make a sensible guess: "Most clinics transfer billing questions to the front desk. Should this one?"
+- Propose answers instead of asking open questions when you can make a sensible guess: "Most shops transfer billing questions to the front desk. Should this one?"
 - Use what the user already gave you, including documents, a website, or an existing agent. Don't ask for it again.
 - Stop once each area below has an answer or an agreed default. Note anything still unknown with the default you'll build with, rather than blocking on it.
 

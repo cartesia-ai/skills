@@ -1,0 +1,20 @@
+{
+  "name": "cartesia",
+  "interface": {
+    "displayName": "Cartesia"
+  },
+  "plugins": [
+    {
+      "name": "cartesia",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
