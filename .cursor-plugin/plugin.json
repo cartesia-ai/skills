@@ -25,6 +25,5 @@
     "telephony"
   ],
   "logo": "assets/logo.svg",
-  "primaryColor": "#309D4B",
   "mcpServers": "./mcp_config.json"
 }

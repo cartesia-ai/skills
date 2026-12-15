@@ -141,7 +141,7 @@ Reload plugins:
 .mcp.json                    # Claude Code HTTP server (https://mcp.cartesia.ai/mcp)
 mcp_config.json              # hosted MCP for Cursor and Antigravity
 plugin.json                  # Agent Plugins manifest
-rules/cartesia.mdc
+rules/cartesia.md
 skills/
   cartesia-api/              # HTTP/WebSocket, SDKs, optional MCP
   cartesia-agents/           # Managed Agents through the Cartesia MCP
