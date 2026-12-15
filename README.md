@@ -66,13 +66,13 @@ In Cursor chat:
 
 Or install from the [Cursor Marketplace](https://cursor.com/marketplace) (after listing). The plugin registers hosted MCP at `https://mcp.cartesia.ai/mcp` (sign in via the Playground) and loads the skills and rule in this repo.
 
-Local test before the marketplace listing:
+Local test before the marketplace listing. Cursor skips symlinks to folders outside `~/.cursor/plugins/local`, so copy the repo:
 
 ```bash
-ln -s /path/to/skills ~/.cursor/plugins/local/cartesia
+rsync -a --exclude .git /path/to/skills/ ~/.cursor/plugins/local/cartesia/
 ```
 
-Then reload the Cursor window. Pasting `https://cartesia.ai` shows **Add Cartesia** / **Try in Chat** only after Cursor lists the plugin and maps Cartesia domains.
+Uninstall the marketplace plugin while you test, since Cursor loads both copies. Then reload the Cursor window. Pasting `https://cartesia.ai` shows **Add Cartesia** / **Try in Chat** only after Cursor lists the plugin and maps Cartesia domains.
 
 ### Antigravity (plugin)
 
