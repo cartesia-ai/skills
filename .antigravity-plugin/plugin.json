@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "cartesia",
   "displayName": "Cartesia",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Build and test phone and web voice agents with Cartesia Managed Agents. Use Sonic for text to speech and Ink for transcription.",
   "author": {
     "name": "Cartesia",
@@ -12,7 +12,19 @@
   "homepage": "https://docs.cartesia.ai/tools/ai/agent-skills",
   "repository": "https://github.com/cartesia-ai/skills",
   "license": "MIT",
-  "keywords": ["cartesia", "tts", "stt", "sonic", "ink", "voice", "speech", "mcp", "agents", "voice-agent", "telephony"],
+  "keywords": [
+    "cartesia",
+    "tts",
+    "stt",
+    "sonic",
+    "ink",
+    "voice",
+    "speech",
+    "mcp",
+    "agents",
+    "voice-agent",
+    "telephony"
+  ],
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "List English female Cartesia voices suitable for a podcast intro.",
