@@ -1,0 +1,21 @@
+# Opens and updates a release PR from conventional commits on main. Merging it
+# bumps the plugin manifest versions, updates CHANGELOG.md and creates the tag
+# and GitHub release.
+name: Release Please
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
