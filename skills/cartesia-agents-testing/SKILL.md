@@ -50,6 +50,7 @@ Repeat until the user is happy:
 |---|---|
 | Made up facts | The instructions, and whether the right knowledge is attached and `ready` |
 | Never called a tool | The tool's `description` and whether the instructions say when to call it |
+| Skipped or misplaced a required notice | The `say_verbatim` message's `condition`, and any `{{variables}}` in its text: a message with a missing value is skipped |
 | Tool failed or timed out | The call logs, the tool's timeout, and the user's endpoint |
 | Long silences | `latency_ms` per metric, the tool execution settings, the model |
 | Talked over the caller or cut them off | [Turn settings](https://docs.cartesia.ai/agents/configuration.md#turn-settings) |

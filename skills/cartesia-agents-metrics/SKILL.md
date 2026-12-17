@@ -28,6 +28,8 @@ Start from the success criteria agreed with the user (see the cartesia-agents-in
 - name a rule the agent must keep: read the disclaimer, never quoted a price, verified identity before sharing account details
 - can be answered by someone who reads only the transcript and its tool calls
 
+A notice read with the `say_verbatim` system tool shows up as a tool call, so a metric can check that the agent called it with the right message name at the right point, such as before asking for personal details.
+
 Three to five metrics on an agent is plenty. A metric nobody looks at is noise.
 
 ## Write the prompt

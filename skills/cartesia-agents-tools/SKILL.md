@@ -1,6 +1,6 @@
 ---
 name: cartesia-agents-tools
-description: Add, change, and debug the tools a Cartesia Managed Agent can call during a call, through the Cartesia MCP server. Use when an agent needs to end or transfer calls, press keys, detect voicemail, look up or change data in another system, hand an important decision to another system (webhook tools), or trigger something in the caller's app (client tools); or when a tool is never called, called at the wrong time, fails, or times out. Build the agent itself with the cartesia-agents skill, and test changes with cartesia-agents-testing.
+description: Add, change, and debug the tools a Cartesia Managed Agent can call during a call, through the Cartesia MCP server. Use when an agent needs to end or transfer calls, press keys, detect voicemail, read a disclosure or consent question word for word, look up or change data in another system, hand an important decision to another system (webhook tools), or trigger something in the caller's app (client tools); or when a tool is never called, called at the wrong time, fails, or times out. Build the agent itself with the cartesia-agents skill, and test changes with cartesia-agents-testing.
 compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.ai/mcp, sign in through the Cartesia Playground).
 ---
 
@@ -24,7 +24,7 @@ If the user describes the agent deciding something important from the instructio
 
 | The agent needs to | Kind | Where it lives |
 |---|---|---|
-| End the call, transfer, press keypad tones, detect voicemail, or wait while the caller takes a moment | System tool | `config.system_tools` on the agent |
+| End the call, transfer, press keypad tones, detect voicemail, wait while the caller takes a moment, or read a fixed message word for word | System tool | `config.system_tools` on the agent |
 | Read or change data in another system: the user's API or a third-party service | Webhook tool | A shared tool, attached by ID |
 | Do something in the user's own app, such as open a page or read on-screen state | Client tool | A shared tool, attached by ID |
 
@@ -67,13 +67,14 @@ See [Tools](https://docs.cartesia.ai/agents/tools.md#execution-settings).
 
 ## System tools
 
-Set these on the agent's `config.system_tools` with `update_agent`. Omitting a tool leaves it as it is, `null` disables it, and `{}` enables it with defaults. Keep the built-in descriptions unless the agent calls a tool at the wrong time.
+Set these on the agent's `config.system_tools` with `update_agent`. Omitting a tool leaves it as it is, `null` disables it, and `{}` enables it with defaults, except `say_verbatim`, which needs `messages`. Keep the built-in descriptions unless the agent calls a tool at the wrong time.
 
 - **`end_call`**: almost every agent needs it. Without it, the agent can only say goodbye and stop talking.
 - **`transfer_to_number`**: needs `transfers`, each with a destination and a `condition` that says when to use it. Destinations are E.164 numbers, SIP URIs (with SIP trunking), or one `{{variable}}`. Transfers only work on phone calls; a Playground or WebSocket test returns an error instead.
 - **`voicemail_detection`**: for outbound calls. Set `message` to leave one before hanging up.
 - **`send_dtmf`**: for agents that navigate phone menus.
 - **`skip_turn`**: lets the caller say "give me a moment" without the agent filling the silence.
+- **`say_verbatim`**: for wording that must be exact, such as a recording notice, a legal disclaimer, or a consent question. Each message has a `name`, a `condition` for when to read it, and the `text`, which the caller can't interrupt. The condition guides the model and doesn't guarantee the message plays, so check it with test calls and a metric. Sending `messages` replaces the whole list, so read the agent with `get_agent` and include every message to keep. A message whose `{{variable}}` has no value is skipped, not read with a gap. See [Say verbatim](https://docs.cartesia.ai/agents/system-tools.md#say-verbatim).
 
 See [System tools](https://docs.cartesia.ai/agents/system-tools.md).
 
