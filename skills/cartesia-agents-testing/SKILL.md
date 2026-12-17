@@ -57,6 +57,7 @@ Repeat until the user is happy:
 | Mispronounced words | A [pronunciation dictionary](https://docs.cartesia.ai/agents/configuration.md#audio-output) |
 | Hung up early or never hung up | `end_reason`, the end call system tool, and when the instructions say to end |
 | Blank `{{variables}}` | The call's `dynamic_variables`. Sample values only apply to test calls |
+| Reached voicemail but left no message | A variable in the voicemail message with no value, or text that resolved blank or too long: the agent skips the message instead of reading it. Test with an outbound call that supplies the value and one that doesn't |
 
 To check behavior across many calls, use an evaluation metric: a prompt that asks one question about each finished call, such as "Did the agent read the appointment time back to the caller?". See the cartesia-agents-metrics skill.
 

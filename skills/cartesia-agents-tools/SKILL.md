@@ -71,7 +71,7 @@ Set these on the agent's `config.system_tools` with `update_agent`. Omitting a t
 
 - **`end_call`**: almost every agent needs it. Without it, the agent can only say goodbye and stop talking.
 - **`transfer_to_number`**: needs `transfers`, each with a destination and a `condition` that says when to use it. Destinations are E.164 numbers, SIP URIs (with SIP trunking), or one `{{variable}}`. Transfers only work on phone calls; a Playground or WebSocket test returns an error instead.
-- **`voicemail_detection`**: for outbound calls. Set `message` to leave one before hanging up.
+- **`voicemail_detection`**: for outbound calls. Set `message` to leave one before hanging up, or `null` to hang up without one. To vary it per recipient, set `message` to `{{voicemail_message}}` and pass the text in each call's or batch recipient's `dynamic_variables`; an empty value hangs up without a message. Leave `pre_tool_speech` at `auto` or `off`, since `force` has the agent speak before the message. See [Voicemail detection](https://docs.cartesia.ai/agents/system-tools.md#voicemail-detection).
 - **`send_dtmf`**: for agents that navigate phone menus.
 - **`skip_turn`**: lets the caller say "give me a moment" without the agent filling the silence.
 
