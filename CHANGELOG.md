@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.1.0](https://github.com/cartesia-ai/skills/compare/v1.0.2...v1.1.0) (2026-12-18)
+
+
+### Features
+
+* cover per-call voicemail messages with dynamic variables ([#32](https://github.com/cartesia-ai/skills/issues/32)) ([641b3ab](https://github.com/cartesia-ai/skills/commit/641b3ab00765fc354f56316030aab0eeb44717cc))
+* guide agents to the say_verbatim system tool for exact wording ([#31](https://github.com/cartesia-ai/skills/issues/31)) ([11d0e22](https://github.com/cartesia-ai/skills/commit/11d0e221a4a515c75c23f62c214ba840fd0bce6c))
+
 ## [1.0.2](https://github.com/cartesia-ai/skills/compare/v1.0.1...v1.0.2) (2026-12-16)
 
 
