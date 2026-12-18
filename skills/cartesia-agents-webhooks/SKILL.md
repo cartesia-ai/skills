@@ -80,6 +80,7 @@ Before adding a variable to the agent's `initial_message`, deploy the server cha
 | No `call_ended` events | `get_event_webhook`: is it `disabled`, and is the URL right? `get_agent`: is it the agent's `event_webhook_id`? Then the server's logs for rejected signatures or non-`2xx` replies |
 | Calls fail with `initiation_webhook_failed` | The call's `error_message` in `get_agent_call`, which names the cause or the missing variables. Then the server's response time and body |
 | The agent says `{{name}}` literally or leaves a blank | The pre-call webhook didn't run (a web call, a disabled webhook, or the call supplied its own `dynamic_variables`) or didn't return that variable |
+| No voicemail left when the voicemail message uses a variable | The same causes. A voicemail message with a missing value is skipped rather than read with a gap |
 | Events arrive twice | Retries. Skip repeats by `webhook-id` |
 | Signature checks fail | The server parses the body before verifying, a proxy changes the body, or the secret is from another webhook |
 

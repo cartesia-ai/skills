@@ -77,7 +77,7 @@ For knowledge from the user's files, ask them to upload the files in the Playgro
 
 1. **Promote** the tested change from the dev agent with the cartesia-agents-testing skill.
 2. **Phone number.** Check `list_phone_numbers` for one the user already has. To use their own Twilio number, the user links the account in the Playground, then import the number with `import_phone_number`. To buy a Cartesia number, check `get_phone_provisioning_usage`, confirm the purchase with the user, then call `provision_phone_number`. Assigning a number to an agent with `update_phone_number` makes it answer live calls at once.
-3. **Outbound calls.** Use `create_agent_calls` for a few numbers and `create_call_batch` for a list, with per-recipient `dynamic_variables`. Follow a batch with `get_call_batch` and `list_agent_calls` filtered by `batch_id`.
+3. **Outbound calls.** Use `create_agent_calls` for a few numbers and `create_call_batch` for a list, with per-recipient `dynamic_variables`, which can include a voicemail message (see the cartesia-agents-tools skill). Follow a batch with `get_call_batch` and `list_agent_calls` filtered by `batch_id`.
 
 ## Docs
 
