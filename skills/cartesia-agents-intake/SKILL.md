@@ -52,7 +52,7 @@ What decides it is how clear the user is on the agent's goals, not whether an ag
 - Language and accent, and whether callers may switch language.
 
 **Constraints**
-- Legal or compliance needs: recording notices, disclaimers, identity checks, data the agent must not repeat back.
+- Legal or compliance needs: recording notices, disclaimers, identity checks, data the agent must not repeat back. For a notice or question that must be read exactly, get the approved wording and when in the call it's read.
 - Call volume and hours, if the user knows them.
 
 **Success**
@@ -69,6 +69,7 @@ Then put the answers into the agent. The agent's configuration on Cartesia is th
 |---|---|
 | Purpose, flow, scope, voice and manner, constraints | `config.instructions` and `config.initial_message` (cartesia-agents-prompting) |
 | Handoffs and ending the call | System tools, and when to use them in the instructions |
+| Wording that must be read exactly | The `say_verbatim` system tool (cartesia-agents-tools) |
 | Short fixed facts | The instructions |
 | Longer material | The knowledge base (cartesia-agents-knowledge-base) |
 | Per-caller values | `{{variables}}` in the instructions |

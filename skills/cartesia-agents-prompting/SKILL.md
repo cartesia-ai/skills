@@ -58,6 +58,7 @@ The request's jobs ("book appointments", "check order status") go in Objectives.
 - **Variables for anything per call.** A bracketed placeholder like `[caller name]` is read out as written. See [Variables](#variables).
 - **Only what the agent can do.** Describe a lookup, booking, transfer, or hang-up only if the matching tool is attached. If the user wants the action, add the tool with the cartesia-agents skill first, then say in Objectives when to use it and what to do if it fails. Until then, Objectives say what the agent offers instead: "I can't see that from here, but I can take your details and have someone call you back." Without an end call tool, ending a call means saying goodbye and stopping.
 - **Settings in the config.** Change these in the config, not the prompt: the voice (`config.audio.output.voice_id`), the model, tools and system tools, the knowledge base, and call behavior such as turn-taking, interruptions, speed, and pronunciation. The languages the agent speaks are set in `config.language`; write the introduction in its primary language. To add or change languages, see the cartesia-agents-multilingual skill.
+- **Exact wording in a system tool.** A model can paraphrase any line in the prompt. When wording must be exact, such as a recording notice, a legal disclaimer, or a consent question, put it in the `say_verbatim` system tool (see the cartesia-agents-tools skill) and leave it out of the prompt. The prompt can still say what to do with the answer, such as what happens if the caller doesn't consent.
 
 ## Variables
 
