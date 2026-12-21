@@ -18,7 +18,7 @@ The [Language](https://docs.cartesia.ai/agents/configuration.md#language) docs a
 
 - **`primary`** is where every call starts. **`additional`** holds up to 5 more, one per base language, so `en-US` and `en-GB` can't both be set.
 - **Switching** happens through a system tool that is turned on automatically once `additional` has a language, and can't be configured itself. It isn't on the [System tools](https://docs.cartesia.ai/agents/system-tools.md) page and isn't set in `config.system_tools`. By default the agent switches only when the caller asks, so a short phrase in another language (which could be a mistaken transcription) doesn't cause a switch. To have the agent switch more readily, see [Instructions](#instructions-knowledge-and-tools).
-- **`presets`** give an exact language or locale its own `voice_id` or `normalization`. Sending `presets` replaces the whole map, so read the agent with `get_agent` and include every preset to keep.
+- **`presets`** give an exact language or locale its own `voice_id`, `normalization`, and/or `initial_message`. A preset's `initial_message` replaces `config.initial_message` when a call starts in that language; `""` waits for the caller to speak first. It accepts `{{variables}}`. Sending `presets` replaces the whole map, so read the agent with `get_agent` and include every preset to keep.
 
 ## Decide with the user
 
@@ -32,7 +32,7 @@ The [Language](https://docs.cartesia.ai/agents/configuration.md#language) docs a
    - Instructions to switch as soon as the caller speaks another configured language, without waiting to be asked.
 4. **Numbers and dates.** Each language reads them by its own conventions. Only when the user wants different ones, such as rupee amounts read the Indian English way in US English, set `normalization` in that language's preset. The [Language](https://docs.cartesia.ai/agents/configuration.md#language) docs list the accepted values.
 5. **A starting language per call.** When the user knows each caller's likely language, such as from a page's locale:
-   - **WebRTC and WebSocket calls:** the user's server creates a session for each call ([WebRTC](https://docs.cartesia.ai/api-reference/agents/create-webrtc-session.md), [WebSocket](https://docs.cartesia.ai/api-reference/agents/create-websocket-session.md)) with `config_overrides` that set `language`, `initial_message`, and the voice for that call. Sessions need the user's API key, so the MCP can't create them: explain the option and help write the server code.
+   - **WebRTC and WebSocket calls:** the user's server creates a session for each call ([WebRTC](https://docs.cartesia.ai/api-reference/agents/create-webrtc-session.md), [WebSocket](https://docs.cartesia.ai/api-reference/agents/create-websocket-session.md)) with `config_overrides` for that call: `language.primary` set to the caller's language, and the voice if needed. If that language's preset has its own `initial_message`, the agent greets in it, with no per-call `initial_message` needed. `config_overrides.language.additional` and `.presets` replace the published list and map for that call only. Sessions need the user's API key, so the MCP can't create them: explain the option and help write the server code.
    - **Phone calls and batches:** check the [outbound calling](https://docs.cartesia.ai/api-reference/agents/calls/create-outbound-call.md) docs for per-call config overrides. If they don't list any, suggest one agent per starting language.
 
 Write the change with `update_agent` on the dev agent, with a `version_description` naming the languages added.
@@ -48,7 +48,7 @@ Write the change with `update_agent` on the dev agent, with a `version_descripti
   - Code-switching (mixing languages within a reply) only where callers do, such as English technical terms in Hindi. Speech mixes cleanly only in some pairs, such as Hindi and English; see [Multilingual voices](https://docs.cartesia.ai/build-with-cartesia/capability-guides/multilingual-voices.md#switching-languages-mid-conversation).
 
   See the cartesia-agents-prompting skill.
-- **Introduction.** Keep it in the primary language, apart from any line offering the switch.
+- **Introduction.** `config.initial_message` plays for any starting language without a preset `initial_message`, so keep it in the primary language, apart from any line offering the switch. Give each other starting language its own preset `initial_message`.
 - **Knowledge base.** Documents in one language are translated by the agent as it answers, so the wording isn't checked against an approved translation. Where exact wording matters, such as policies or legal terms, suggest the user add translated documents. See the cartesia-agents-knowledge-base skill.
 - **Tools.** Results come back in whatever language the endpoint uses, and the agent reads them out in the caller's language. Callers may give values in their own language, such as a date said in Spanish, so parameter descriptions should say the format the endpoint expects. See the cartesia-agents-tools skill.
 
