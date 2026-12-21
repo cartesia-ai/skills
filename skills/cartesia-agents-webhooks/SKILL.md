@@ -10,7 +10,7 @@ Webhooks are requests Cartesia sends to the user's server around a call. The age
 
 | Webhook | Agent field | Cartesia sends | The server replies with |
 | --- | --- | --- | --- |
-| Post-call | `config.event_webhook_id` | A `call_ended` event after every call | Any `2xx`, within 10 seconds |
+| Post-call | `config.event_webhook_id` | A `call_ended` event after every call | Any `2xx`, within 15 seconds |
 | Pre-call | `config.initiation_webhook_id` | A `call_initiation` request before each phone call | The call's dynamic variables, within 5 seconds, or the call fails |
 
 Both kinds are the same webhook object, and one webhook can serve many agents. The [Webhooks docs](https://docs.cartesia.ai/agents/webhooks.md) have the full payloads; read them when writing the server.
@@ -51,12 +51,12 @@ Each request is a `POST` with a JSON body and the Standard Webhooks headers `web
 
 ### Post-call
 
-- Return a `2xx` quickly, within 10 seconds, and do slow work such as CRM writes after replying, from a queue.
-- Skip duplicates. A retry can repeat an event with the same `webhook-id`, so record the IDs you've handled.
+- Return a `2xx` within 15 seconds, and do slow work such as CRM writes after replying, from a queue.
+- Skip duplicates. Retries keep the same `webhook-id` (each attempt has a new `webhook-timestamp` header), so record the IDs you've queued and return a `2xx` for repeats without queuing them again.
 - Accept bodies up to 5 MB, including in any proxy in front of the server. Long transcripts are large.
 - Handle only `type: "call_ended"` and ignore other types, which Cartesia may add.
 - Expect `analysis` to be `null` sometimes, and fields with no value to be present as `null`.
-- Cartesia tries 3 times over a few seconds and then gives up. To recover missed events, the user lists calls with `list_agent_calls` and reads them with `get_agent_call`.
+- Cartesia retries timeouts, connection errors, and `403`, `408`, `429`, or `5xx` replies after about 5 seconds, 5 minutes, and 30 minutes (for ZDR calls or with transcript logging disabled, after 0.5 and 2 seconds only). A retry can include a summary that was missing from the first attempt. To recover events that never arrived, the user lists calls with `list_agent_calls` and reads them with `get_agent_call`.
 
 ### Pre-call
 
@@ -88,9 +88,9 @@ A failed pre-call request also sends `call_ended` with `status: "failed"` to the
 
 ## Manage webhooks
 
-- **Change the URL or name, or pause delivery:** `update_event_webhook`. A disabled webhook receives nothing, and events aren't queued. A disabled pre-call webhook is skipped, so calls start without its values.
-- **Rotate the secret:** the user creates a new webhook in the Playground and adds its secret to the server alongside the old one. Attach the new webhook in place of the old one on each agent, then delete the old webhook once no calls use it.
-- **Delete:** `delete_event_webhook` is refused while any agent in its `agents` field uses it. Detach it from those agents first. An agent with `older_version_in_use` has an older version that still takes calls; that version must stop taking calls before the webhook can be deleted. If a traffic allocation still sends calls to it, change or clear the allocation (see the cartesia-agents-testing skill's "A/B test versions").
+- **Change the URL or name, or pause delivery:** `update_event_webhook`. A new URL also applies to pending retries. Disabling stops new deliveries, and a pending retry fails if the webhook is still disabled when it's due. A disabled pre-call webhook is skipped, so calls start without its values.
+- **Rotate the secret:** the user creates a new webhook in the Playground and adds its secret to the server alongside the old one. Attach the new webhook in place of the old one on each agent. Keep the old webhook enabled, and keep accepting both secrets, until existing calls and their deliveries (including retries) finish, then delete it.
+- **Delete:** `delete_event_webhook` is refused while any agent in its `agents` field uses it. Detach it from those agents first. An agent with `older_version_in_use` has an older version that still takes calls; that version must stop taking calls before the webhook can be deleted. If a traffic allocation still sends calls to it, change or clear the allocation (see the cartesia-agents-testing skill's "A/B test versions"). Deleting a webhook cancels its pending retries.
 
 ## Legacy webhooks
 
