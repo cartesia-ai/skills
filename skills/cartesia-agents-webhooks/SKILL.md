@@ -61,7 +61,7 @@ Each request is a `POST` with a JSON body and the Standard Webhooks headers `web
 ### Pre-call
 
 - Reply within 5 seconds with a `2xx` and `{"dynamic_variables": {...}}`. Nothing else may be in the body. The request is never retried.
-- Return a value for every custom variable in the agent's `initial_message` and in any language preset's `initial_message`. A missing one fails the call. Extra variables are fine.
+- Return a value for every custom variable in the greeting the call will play: the primary language preset's `initial_message` if set, otherwise `config.initial_message`. Any variable missing a value fails the call. Extra variables are fine.
 - Return fallback values when the caller isn't recognized, such as `"customer_name": "there"`, rather than an error.
 - Look the caller up by `data.telephony_params.from` on inbound calls and `to` on outbound calls.
 - Keep lookups fast. Cache, or skip slow systems and fill in what you have.
