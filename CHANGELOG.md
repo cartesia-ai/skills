@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/cartesia-ai/skills/compare/v1.1.1...v1.2.0) (2026-12-23)
+
+
+### Features
+
+* cover per-language greetings and outbound config_overrides ([#35](https://github.com/cartesia-ai/skills/issues/35)) ([9bc4271](https://github.com/cartesia-ai/skills/commit/9bc427113012c877ed5087cbeacd3a9c6d0a4f13))
+
 ## [1.1.1](https://github.com/cartesia-ai/skills/compare/v1.1.0...v1.1.1) (2026-12-23)
 
 
