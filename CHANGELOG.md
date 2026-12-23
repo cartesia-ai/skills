@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/cartesia-ai/skills/compare/v1.1.0...v1.1.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* update webhook guidance for durable post-call delivery ([#34](https://github.com/cartesia-ai/skills/issues/34)) ([7556445](https://github.com/cartesia-ai/skills/commit/7556445a5e8702940e351bb4a0184d01aaf16d92))
+
 ## [1.1.0](https://github.com/cartesia-ai/skills/compare/v1.0.2...v1.1.0) (2026-12-18)
 
 
