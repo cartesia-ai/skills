@@ -32,7 +32,7 @@ The rules in the cartesia-agents skill apply here too: make changes on the dev a
 | Greet a caller by name, or give the agent account details, before it speaks | Pre-call |
 | Fetch or change data partway through a call, after the caller says something | A webhook tool (cartesia-agents-tools), not a webhook |
 
-A pre-call webhook runs only on phone calls: before every inbound call, and before an outbound call or batch recipient that has no `dynamic_variables` of its own. A call that supplies any values uses only those and skips the webhook; the two are never merged. Playground previews use the agent's sample values, and web calls use the values the user's server passes when it creates the session. If values are only needed for outbound calls and the user already has them, passing `dynamic_variables` in `create_agent_calls` or `create_call_batch` is simpler than a pre-call webhook.
+A pre-call webhook runs only on phone calls: before every inbound call, and before an outbound call or batch recipient that has no `dynamic_variables` of its own. A call that supplies any values, or any `config_overrides`, skips the webhook and uses only its own `dynamic_variables`; the two are never merged. So a call that sets only `config_overrides` must still pass the variables its initial message uses. Playground previews use the agent's sample values, and web calls use the values the user's server passes when it creates the session. If values are only needed for outbound calls and the user already has them, passing `dynamic_variables` in `create_agent_calls` or `create_call_batch` is simpler than a pre-call webhook.
 
 ## Set one up
 
@@ -79,7 +79,7 @@ Before adding a variable to the agent's `initial_message`, deploy the server cha
 | --- | --- |
 | No `call_ended` events | `get_event_webhook`: is it `disabled`, and is the URL right? `get_agent`: is it the agent's `event_webhook_id`? Then the server's logs for rejected signatures or non-`2xx` replies |
 | Calls fail with `initiation_webhook_failed` | The call's `error_message` in `get_agent_call`, which names the cause or the missing variables. Then the server's response time and body |
-| The agent says `{{name}}` literally or leaves a blank | The pre-call webhook didn't run (a web call, a disabled webhook, or the call supplied its own `dynamic_variables`) or didn't return that variable |
+| The agent says `{{name}}` literally or leaves a blank | The pre-call webhook didn't run (a web call, a disabled webhook, or the call supplied its own `dynamic_variables` or `config_overrides`) or didn't return that variable |
 | No voicemail left when the voicemail message uses a variable | The same causes. A voicemail message with a missing value is skipped rather than read with a gap |
 | Events arrive twice | Retries. Skip repeats by `webhook-id` |
 | Signature checks fail | The server parses the body before verifying, a proxy changes the body, or the secret is from another webhook |
