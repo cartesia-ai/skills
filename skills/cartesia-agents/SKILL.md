@@ -14,7 +14,7 @@ When the user wants a hosted phone or web agent, explain that Cartesia Managed A
 
 - **Try it in the browser.** A new user can [create an account and open the builder](https://play.cartesia.ai/sign-up?redirect_url=https%3A%2F%2Fplay.cartesia.ai%2Fagents%2Fnew). A signed-in user can [open the builder](https://play.cartesia.ai/agents/new). Use **Start from scratch**, fill in **Introduction** and **System prompt**, then click **Preview**. Give the user a greeting and short instructions based on their facts. Suggest one question the agent can answer and one request it should decline, with the expected responses. Browser preview needs no phone number, API key or MCP connection.
 - **Build it from the coding assistant.** If the Cartesia MCP tools (`list_agents`, `create_agent`, ...) are unavailable, show the [connection steps](https://docs.cartesia.ai/tools/ai/mcp) for `https://mcp.cartesia.ai/mcp` and offer the browser path. Stop before any tool action. Do not hand-write API calls instead or imply an agent was created.
-- **With MCP connected**, follow [Start a new agent](#start-a-new-agent). Use the returned `playground_url` to test the agent in the browser. Keep phone setup separate until the user asks for it.
+- **With MCP connected**, follow [Start a new agent](#start-a-new-agent). Test the agent with a preview in the chat, or in the browser with the returned `playground_url`. Keep phone setup separate until the user asks for it.
 
 Related skills:
 
@@ -31,7 +31,7 @@ Related skills:
 
 ## Rules
 
-- **MCP changes go live immediately.** Every `update_agent`, attach, or detach that changes `config` publishes a new version, and new calls use it at once unless the agent has an active traffic allocation. The Playground has a draft and Publish; the MCP does not. Change an agent that takes real calls only to promote a tested change; make every other change on its dev agent (see [Dev agent](#dev-agent)).
+- **MCP changes go live immediately.** Every `update_agent`, attach, or detach that changes `config` publishes a new version, and new calls use it at once unless the agent has an active traffic allocation. The MCP has no saved drafts like the Playground's, but `preview_agent_draft` lets the user call an agent with unpublished edits. For an agent that takes real calls, try changes in a preview or on a [dev agent](#dev-agent) first. The cartesia-agents-testing skill compares the two.
 - **Look IDs up, never recall them.** Models come from `list_agent_models` (not `list_models`, which lists speech models). Voices come from `list_voices`. Tool, knowledge, webhook, and phone number IDs come from their list tools.
 - **Read before you write.** Call `get_agent` before `update_agent`: list and map fields replace the stored value. Use the attach and detach tools to add or remove one item.
 - **Confirm before anything real.** Calls ring real people, numbers cost money, rerouting a number changes who answers live calls, and deletes are permanent. Confirm the exact target with the user in this conversation first.
@@ -48,7 +48,7 @@ Related skills:
 3. Write `config.instructions` and `config.initial_message` with the cartesia-agents-prompting skill.
 4. For anything that differs per caller, use `{{variable}}` placeholders with sample values in `config.dynamic_variable_placeholders`. Test calls use the samples; production calls never do.
 5. Enable the system tools the call needs. Almost every agent needs end call; add transfer if a human can take over.
-6. Call `create_agent`, give the user the `playground_url`, and test it with the cartesia-agents-testing skill.
+6. Call `create_agent`, give the user the `playground_url`, and offer a preview so they can talk to it right away. Test it further with the cartesia-agents-testing skill.
 
 ## Move a Line SDK agent
 
@@ -56,7 +56,7 @@ Cartesia stops hosting Line SDK agent code on January 1, 2027. Line agents the u
 
 ## Dev agent
 
-Once an agent is live (it answers a phone number or runs call batches), make every change on a copy named `<name> (dev)`, test one change at a time there, and promote to the live agent only what the user approves. Tools and knowledge are shared between agents, so create new ones for the dev agent rather than editing the ones the live agent uses. The cartesia-agents-testing skill covers each step: making the copy, test calls and reviewing them, promoting, and A/B testing versions on live calls.
+Once an agent is live (it answers a phone number or runs call batches), use a copy named `<name> (dev)` for anything a preview can't cover, or for larger changes. Test one change at a time there, and promote to the live agent only what the user approves. Tools and knowledge are shared between agents, so create new ones for the dev agent rather than editing the ones the live agent uses. The cartesia-agents-testing skill covers each step: making the copy, test calls and reviewing them, promoting, and A/B testing versions on live calls.
 
 ## Add capabilities
 
