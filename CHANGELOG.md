@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/cartesia-ai/skills/compare/v1.2.0...v1.3.0) (2026-12-26)
+
+
+### Features
+
+* suggest in-chat previews for hearing agents and trying changes ([#38](https://github.com/cartesia-ai/skills/issues/38)) ([c892d22](https://github.com/cartesia-ai/skills/commit/c892d22cb7c85c345d341ea64314e8d05abde25c))
+
 ## [1.2.0](https://github.com/cartesia-ai/skills/compare/v1.1.1...v1.2.0) (2026-12-23)
 
 
