@@ -12,13 +12,13 @@ The rules in the cartesia-agents skill apply here too: look IDs up, read before 
 
 ## Preview an agent
 
-When the user wants to hear an agent, suggest `preview_agent_draft` if it's available. It opens a card where they can call the agent without leaving the chat. With no `config_overrides`, they hear the agent as it's published now, so it suits a new agent, a dev agent after a change, or a quick check of a live one. If the card doesn't open or can't use the microphone, send the `playground_url` instead.
+When the user wants to hear an agent, suggest `preview_agent` if it's available. It opens a card where they can call the agent without leaving the chat. With no `config_overrides`, they hear the agent as it's published now, so it suits a new agent, a dev agent after a change, or a quick check of a live one. If the card doesn't open or can't use the microphone, send the `playground_url` instead.
 
 To try a change without affecting live callers, there are two ways:
 
 | | Preview with overrides | Dev agent |
 |---|---|---|
-| How it works | `preview_agent_draft` opens a card in the chat. The call runs through the [sessions API](https://docs.cartesia.ai/api-reference/agents/create-websocket-session.md) with your edits applied to that call only | A copy of the agent that you publish changes to and call |
+| How it works | `preview_agent` opens a card in the chat. The call runs through the [sessions API](https://docs.cartesia.ai/api-reference/agents/create-websocket-session.md) with your edits applied to that call only | A copy of the agent that you publish changes to and call |
 | Good for | Quick edits, such as a greeting, a line of the instructions, or a voice | Larger improvements, or several rounds of changes |
 | Can change | Only the fields the sessions API lists under `config_overrides` | Everything, including the model, tools, and knowledge |
 | Calls | Browser only | Browser or phone |

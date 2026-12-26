@@ -31,7 +31,7 @@ Related skills:
 
 ## Rules
 
-- **MCP changes go live immediately.** Every `update_agent`, attach, or detach that changes `config` publishes a new version, and new calls use it at once unless the agent has an active traffic allocation. The MCP has no saved drafts like the Playground's, but `preview_agent_draft` lets the user call an agent with unpublished edits. For an agent that takes real calls, try changes in a preview or on a [dev agent](#dev-agent) first. The cartesia-agents-testing skill compares the two.
+- **MCP changes go live immediately.** Every `update_agent`, attach, or detach that changes `config` publishes a new version, and new calls use it at once unless the agent has an active traffic allocation. The MCP has no saved drafts like the Playground's, but `preview_agent` lets the user call an agent with unpublished edits. For an agent that takes real calls, try changes in a preview or on a [dev agent](#dev-agent) first. The cartesia-agents-testing skill compares the two.
 - **Look IDs up, never recall them.** Models come from `list_agent_models` (not `list_models`, which lists speech models). Voices come from `list_voices`. Tool, knowledge, webhook, and phone number IDs come from their list tools.
 - **Read before you write.** Call `get_agent` before `update_agent`: list and map fields replace the stored value. Use the attach and detach tools to add or remove one item.
 - **Confirm before anything real.** Calls ring real people, numbers cost money, rerouting a number changes who answers live calls, and deletes are permanent. Confirm the exact target with the user in this conversation first.
