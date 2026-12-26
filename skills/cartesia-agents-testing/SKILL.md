@@ -6,13 +6,32 @@ compatibility: Requires the Cartesia MCP server (hosted at https://mcp.cartesia.
 
 # Testing Cartesia agent changes
 
-Every config change to an agent publishes a new version, so test each change on a copy of the live agent, review the calls, and promote only what works. Once a change passes, an A/B test can compare it with the live version on real calls.
+Every config change to an agent publishes a new version, so try each change before it reaches live callers, review the calls, and promote only what works. Once a change passes, an A/B test can compare it with the live version on real calls.
 
 The rules in the cartesia-agents skill apply here too: look IDs up, read before you write, and confirm before anything real.
 
+## Preview an agent
+
+When the user wants to hear an agent, suggest `preview_agent` if it's available. It opens a card where they can call the agent without leaving the chat. With no `config_overrides`, they hear the agent as it's published now, so it suits a new agent, a dev agent after a change, or a quick check of a live one. If the card doesn't open or can't use the microphone, send the `playground_url` instead.
+
+To try a change without affecting live callers, there are two ways:
+
+| | Preview with overrides | Dev agent |
+|---|---|---|
+| How it works | `preview_agent` opens a card in the chat. The call runs through the [sessions API](https://docs.cartesia.ai/api-reference/agents/create-websocket-session.md) with your edits applied to that call only | A copy of the agent that you publish changes to and call |
+| Good for | Quick edits, such as a greeting, a line of the instructions, or a voice | Larger improvements, or several rounds of changes |
+| Can change | Only the fields the sessions API lists under `config_overrides` | Everything, including the model, tools, and knowledge |
+| Calls | Browser only | Browser or phone |
+| History | None: the edits aren't saved as a version | Each change is a version you can compare or restore |
+| Setup | None | Make the copy, then promote what works |
+
+Either way, tools run for real, so a test call can book, send, or change something. A dev agent can use separate test tools; a preview uses the agent's own.
+
+A preview publishes nothing. `update_agent` does, and on a live agent new callers get the change right away.
+
 ## Dev agent
 
-A new agent that answers no phone number and runs no batches is its own dev agent. Once an agent is live (`list_phone_numbers` with its `agent_id` shows a number, or `list_call_batches` shows a batch), make every change on a separate dev agent:
+A new agent that answers no phone number and runs no batches is its own dev agent. Once an agent is live (`list_phone_numbers` with its `agent_id` shows a number, or `list_call_batches` shows a batch), use a separate dev agent for anything a preview can't cover, or for larger changes:
 
 1. Read the live agent with `get_agent` and create a copy with `create_agent`, named `<name> (dev)`. If it has `config.event_webhook_id` or `config.initiation_webhook_id`, ask the user whether test calls should use the same endpoints; if not, leave them out.
 2. Tools and knowledge are shared between agents, and editing one changes every agent using it without a new version. Before changing a tool or document, create a new one and attach it to the dev agent only. A copied tool has no credentials, since the MCP can't read or send them; ask the user to add them to the new tool in the Playground before testing.
@@ -20,12 +39,12 @@ A new agent that answers no phone number and runs no batches is its own dev agen
 
 ## Development loop
 
-Repeat until the user is happy:
+On the dev agent, repeat these steps for each change:
 
 1. **Change one thing.** Make one change on the dev agent and set `version_description` to what changed and why. One change per version makes results comparable and rollback simple.
 
    Only changes to the agent itself (`create_agent`, `update_agent`, and the attach and detach tools) create versions. Edits to a tool, a knowledge document or folder, or a webhook take effect for every agent that uses it, with no version to roll back to. Before editing one, check which agents use it (`get_agent_tool` with `expand`, `get_knowledge_folder`, `get_event_webhook`), and prefer creating a new one and attaching it to the dev agent.
-2. **Test it.** The agent must be tested by a person. Ask the user whether they'd rather talk to it in the browser or take a call on their phone. For the browser, send them the `playground_url`. For a phone call, ask for their phone number in plain words, convert it to the `+` and country code format yourself (`+14155551234`), and read it back to confirm. Find a number to call from with `list_phone_numbers` (or get one, see the cartesia-agents skill's "Go live"), then call `create_agent_calls` with the dev agent and a short `max_call_duration_minutes`.
+2. **Test it.** The agent must be tested by a person. Ask the user whether they'd rather talk to it in the browser or take a call on their phone. For the browser, open a [preview](#preview-an-agent) or send them the `playground_url`. For a phone call, ask for their phone number in plain words, convert it to the `+` and country code format yourself (`+14155551234`), and read it back to confirm. Find a number to call from with `list_phone_numbers` (or get one, see the cartesia-agents skill's "Go live"), then call `create_agent_calls` with the dev agent and a short `max_call_duration_minutes`.
 
    Suggest what to try: the normal path, and the case the change was meant to fix. Before a larger change, also try a caller who goes off topic, interrupts, gives wrong details, or asks for a human. If success checks were agreed at intake, test against them.
 
