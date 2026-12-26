@@ -1,5 +1,4 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cartesia",
   "version": "1.3.0",
   "description": "Build and test phone and web voice agents with Cartesia Managed Agents. Use Sonic for text to speech and Ink for transcription.",
@@ -24,37 +23,39 @@
     "voice-agent",
     "telephony"
   ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Cartesia",
+    "shortDescription": "Voice agents and speech APIs",
+    "longDescription": "Build a phone agent with Cartesia Managed Agents in ChatGPT or Codex. Try a call in your browser, inspect the transcript and connect tools. You can also generate speech with Sonic, transcribe with Ink, browse and clone voices, and manage pronunciation dictionaries. Sign in through Cartesia to connect.",
+    "developerName": "Cartesia",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Text to speech",
+      "Speech to text",
+      "Voice library and cloning",
+      "Managed Agents"
+    ],
+    "websiteURL": "https://cartesia.ai",
+    "supportURL": "https://docs.cartesia.ai/tools/ai/mcp",
+    "privacyPolicyURL": "https://www.cartesia.ai/legal/privacy",
+    "termsOfServiceURL": "https://www.cartesia.ai/legal/terms",
+    "defaultPrompt": [
+      "List English female Cartesia voices suitable for a podcast intro.",
+      "Generate a short TTS sample with a Cartesia voice and return a download URL.",
+      "Create a bike shop agent. Hours Mon-Sat 9am-5pm. No bookings. Send a browser test link."
+    ],
+    "brandColor": "#309D4B",
+    "brandColorDark": "#ABD49E",
+    "composerIcon": "./assets/icon.png",
+    "composerIconDark": "./assets/icon.png",
+    "logo": "./assets/logo.png",
+    "logoDark": "./assets/logo.png"
+  },
   "extensions": {
     "com.openai": {
       "onboardingSkill": "./skills/cartesia-api/SKILL.md",
-      "interface": {
-        "displayName": "Cartesia",
-        "shortDescription": "Voice agents and speech APIs",
-        "longDescription": "Build a phone agent with Cartesia Managed Agents in ChatGPT or Codex. Try a call in your browser, inspect the transcript and connect tools. You can also generate speech with Sonic, transcribe with Ink, browse and clone voices, and manage pronunciation dictionaries. Sign in through Cartesia to connect.",
-        "developerName": "Cartesia",
-        "category": "Developer Tools",
-        "capabilities": [
-          "Text to speech",
-          "Speech to text",
-          "Voice library and cloning",
-          "Managed Agents"
-        ],
-        "websiteURL": "https://cartesia.ai",
-        "supportURL": "https://docs.cartesia.ai/tools/ai/mcp",
-        "privacyPolicyURL": "https://www.cartesia.ai/legal/privacy",
-        "termsOfServiceURL": "https://www.cartesia.ai/legal/terms",
-        "defaultPrompt": [
-          "List English female Cartesia voices suitable for a podcast intro.",
-          "Generate a short TTS sample with a Cartesia voice and return a download URL.",
-          "Create a bike shop agent. Hours Mon-Sat 9am-5pm. No bookings. Send a browser test link."
-        ],
-        "brandColor": "#309D4B",
-        "brandColorDark": "#ABD49E",
-        "composerIcon": "./assets/icon.png",
-        "composerIconDark": "./assets/icon.png",
-        "logo": "./assets/logo.png",
-        "logoDark": "./assets/logo.png"
-      },
       "review": {
         "test_cases": {
           "positive": [

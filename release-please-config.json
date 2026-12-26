@@ -10,7 +10,7 @@
       "extra-files": [
         {
           "type": "json",
-          "path": "plugin.json",
+          "path": ".codex-plugin/plugin.json",
           "jsonpath": "$.version"
         },
         {
