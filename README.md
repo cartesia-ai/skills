@@ -138,9 +138,9 @@ Reload plugins:
 .claude-plugin/
   marketplace.json           # Claude Code marketplace ("cartesia")
   plugin.json                # cartesia-skills plugin
-.mcp.json                    # Claude Code HTTP server (https://mcp.cartesia.ai/mcp)
+.codex-plugin/plugin.json    # Codex and OpenAI Plugins Directory plugin (name: cartesia)
+.mcp.json                    # hosted MCP for Claude Code and Codex
 mcp_config.json              # hosted MCP for Cursor and Antigravity
-plugin.json                  # Agent Plugins manifest
 rules/cartesia.md
 skills/
   cartesia-api/              # HTTP/WebSocket, SDKs, optional MCP
