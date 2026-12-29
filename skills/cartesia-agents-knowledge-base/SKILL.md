@@ -86,7 +86,7 @@ Run a test call on the dev agent (see the cartesia-agents-testing skill) and ask
 - ask about something close to it that the knowledge base does not cover, to check the agent says it doesn't know rather than guessing
 - if a document was replaced, ask something only the old version said
 
-Then read the call with `get_agent_call_logs` and `get_agent_call`.
+Then read the call with `get_agent_call`.
 
 | Symptom | Look at |
 |---|---|

@@ -101,7 +101,7 @@ Test endpoints are reachable by anyone with the URL, so they never get real cust
 
 1. Send the endpoint one request directly, with the same method, body, and token the tool will send, and check the status and body. Then try one bad request, such as a missing token or argument.
 2. Attach the tool to the dev agent and make a test call for each path: a normal result, a not-found, and a failure or timeout.
-3. After the call, find the tool call in the call's transcript with `get_agent_call`, and in its logs with `get_agent_call_logs` if it failed, and compare the arguments and result with what the endpoint logged.
+3. After the call, find the tool call in the call's transcript with `get_agent_call`, and compare the arguments and result with what the endpoint logged.
 
 ## Docs
 
