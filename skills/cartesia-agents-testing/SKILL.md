@@ -60,17 +60,16 @@ On the dev agent, repeat these steps for each change:
 ## Review a call
 
 1. Find the call. Use the `agent_call_id` from `create_agent_calls`, or `list_agent_calls` with a time window and `include_transcripts`.
-2. Read `get_agent_call_logs` first. It shows errors and failed tool calls that the transcript does not.
-3. Read `get_agent_call`: `status`, `end_reason`, `error_message`, each turn, the tool calls, and `latency_ms`.
-4. When reviewing an older call, read the config that ran with `get_agent_version` and the call's `agent_version_id`.
-5. Explain what happened and propose the smallest change that fixes it.
+2. Read `get_agent_call`: `status`, `end_reason`, `error_message`, each turn, the tool calls with their arguments and results, and `latency_ms`.
+3. When reviewing an older call, read the config that ran with `get_agent_version` and the call's `agent_version_id`.
+4. Explain what happened and propose the smallest change that fixes it.
 
 | Symptom | Look at |
 |---|---|
 | Made up facts | The instructions, and whether the right knowledge is attached and `ready` |
 | Never called a tool | The tool's `description` and whether the instructions say when to call it |
 | Skipped or misplaced a required notice | The `say_verbatim` message's `condition`, and any `{{variables}}` in its text: a message with a missing value is skipped |
-| Tool failed or timed out | The call logs, the tool's timeout, and the user's endpoint |
+| Tool failed or timed out | The tool call's result in `get_agent_call`, the tool's timeout, and the user's endpoint |
 | Long silences | `latency_ms` per metric, the tool execution settings, the model |
 | Talked over the caller or cut them off | [Turn settings](https://docs.cartesia.ai/agents/configuration.md#turn-settings) |
 | Misheard names or terms | `config.keyterms` |

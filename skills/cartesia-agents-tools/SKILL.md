@@ -146,7 +146,7 @@ The MCP cannot call a tool on its own; test it on a call.
 1. For a webhook tool, ask the user to check the endpoint works with a direct request first, so a call does not fail on something unrelated to the agent.
 2. Run a test call on the dev agent (see the cartesia-agents-testing skill). Use a browser test for client tools only through the user's app, and a phone call for transfers.
 3. Ask the caller to try the normal case, a value the tool cannot find, and a request the tool should not be used for.
-4. Read `get_agent_call_logs` for the request and the error, then `get_agent_call` for what the model did with the result.
+4. Read `get_agent_call` for the tool call's arguments, its result or error, and what the model did with it.
 
 | Symptom | Look at |
 |---|---|
@@ -154,7 +154,7 @@ The MCP cannot call a tool on its own; test it on a call.
 | Called at the wrong time | The description, and the transfer `condition` for transfers |
 | Wrong or missing arguments | Parameter descriptions and `enum`, and whether the caller was asked for the value |
 | Request skipped for a missing variable | The call's `dynamic_variables`, or the assignment that should have set it |
-| Failed or timed out | The call logs, `response_timeout_secs`, the URL, and the credentials in the Playground |
+| Failed or timed out | The tool call's result in `get_agent_call`, `response_timeout_secs`, the URL, and the credentials in the Playground |
 | Long silence before the answer | `pre_tool_speech`, `execution_mode`, and how long the endpoint takes |
 | Agent read out raw data | The response is too large or not shaped for the model; ask the user to return less, or say in the instructions how to summarize it |
 | Client tool never fired | The call did not come through the WebSocket API, or the app does not handle that tool name |
