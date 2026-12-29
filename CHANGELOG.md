@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.1](https://github.com/cartesia-ai/skills/compare/v1.3.0...v1.3.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* read failed tool calls from get_agent_call ([#41](https://github.com/cartesia-ai/skills/issues/41)) ([698e4a3](https://github.com/cartesia-ai/skills/commit/698e4a3b4f2934ea17c60bd62d603f2622095946))
+
 ## [1.3.0](https://github.com/cartesia-ai/skills/compare/v1.2.0...v1.3.0) (2026-12-26)
 
 
