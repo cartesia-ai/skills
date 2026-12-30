@@ -27,7 +27,7 @@ The rules in the cartesia-agents skill apply throughout: look IDs up, confirm be
 5. **Build it** with the cartesia-agents skill, which covers creating the agent, and test it with the cartesia-agents-testing skill. Suggest each part, and ask whether the user is ready before you create it. Load each specialist skill before you plan or build its part:
    - **cartesia-agents-prompting:** only if the user approved a rewrite in [step 4](#steps), rewrite the system prompt as Cartesia `instructions` and the first message as `initial_message`. Otherwise carry both over as written. Either way, save the draft to a local file for the user to review.
    - **cartesia-agents-tools:** recreate system, webhook, and client tools. The user adds credentials in the Cartesia Playground.
-   - **cartesia-agents-knowledge-base:** create a folder for the agent and have the user upload the original files to it in the Playground, as [Knowledge base](references/feature-map.md#knowledge-base) in the feature map describes.
+   - **cartesia-agents-knowledge-base:** create a folder for the agent and upload the original files to it, as [Knowledge base](references/feature-map.md#knowledge-base) in the feature map describes.
    - **cartesia-agents-multilingual:** set the languages and a voice for each.
 
    The new agent answers no number yet, so it is its own dev agent.
